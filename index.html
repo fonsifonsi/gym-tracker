@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Gym Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Personal gym tracker. All data stays on the phone.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f2f2f3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Gym">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      var t = 'auto'
+      try { t = localStorage.getItem('gym-tracker.theme') || t } catch (e) {}
+      if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      document.documentElement.dataset.theme = t
+      document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#0c0c0e' : '#f2f2f3'
+    })()
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="overlays"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

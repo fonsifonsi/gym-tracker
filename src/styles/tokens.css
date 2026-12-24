@@ -1,0 +1,37 @@
+:root {
+  /* color */
+  --bg: #f2f2f3; --surface: #ffffff; --fill: #e6e6e9; --fill-2: #dcdce0;
+  --ink: #131316; --ink-2: #66666e; --ink-3: #a9a9b1; --line: #dfdfe3;
+  --primary: #151518; --on-primary: #ffffff; --on-primary-2: #a8a8b0;
+  --accent: #2b59d9; --on-accent: #ffffff; --accent-soft: #e2e9fb;
+  /* reserved for calendar training days */
+  --trained: #2a8550; --on-trained: #ffffff; --missed: #b8382a; --missed-soft: #f6dad5;
+  --glass: rgba(249, 249, 250, .9); --glass-line: rgba(0, 0, 0, .07); --scrim: rgba(12, 12, 16, .36);
+  --shadow-1: 0 1px 2px rgba(18, 18, 24, .04);
+  --shadow-2: 0 1px 2px rgba(18, 18, 24, .06), 0 10px 28px rgba(18, 18, 24, .13);
+  /* type */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --t-display: 700 34px/40px var(--font); --t-title: 700 28px/34px var(--font); --t-head: 700 22px/28px var(--font);
+  --t-lead: 600 19px/24px var(--font); --t-body: 400 17px/22px var(--font); --t-strong: 600 17px/22px var(--font);
+  --t-sub: 400 15px/20px var(--font); --t-sub-strong: 600 15px/20px var(--font);
+  --t-foot: 400 13px/18px var(--font); --t-foot-strong: 600 13px/18px var(--font); --t-cap: 600 11px/14px var(--font);
+  /* 4 pt grid */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px;
+  --gutter: 20px;
+  /* radii */
+  --r-s: 10px; --r-m: 14px; --r-l: 20px; --r-xl: 28px; --r-full: 999px;
+  /* motion */
+  --fast: 150ms; --mid: 200ms; --slow: 250ms; --ease: cubic-bezier(.22, .8, .3, 1);
+  --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0c0c0e; --surface: #19191c; --fill: #26262a; --fill-2: #34343a;
+  --ink: #f3f3f5; --ink-2: #a0a0a9; --ink-3: #62626b; --line: #2a2a2f;
+  --primary: #f3f3f5; --on-primary: #121215; --on-primary-2: #62626b;
+  --accent: #8fafff; --on-accent: #0b1330; --accent-soft: #1c2745;
+  --trained: #3d9e66; --on-trained: #06130b; --missed: #f0907f; --missed-soft: #40211d;
+  --glass: rgba(28, 28, 32, .9); --glass-line: rgba(255, 255, 255, .09); --scrim: rgba(0, 0, 0, .6);
+  --shadow-1: none; --shadow-2: 0 12px 32px rgba(0, 0, 0, .5);
+  color-scheme: dark;
+}

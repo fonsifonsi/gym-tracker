@@ -69,17 +69,22 @@ export async function load(): Promise<(Omit<AppData, 'settings'> & { settings: S
   return { exercises, routines, sessions, sleep, draft, settings: settings ? { ...defaultSettings(Date.now()), ...settings } : null }
 }
 
-export const put = (store: List, value: Exercise | Routine | Session | SleepNight) => write(() => db.put(store, value))
-export const putAll = (store: List, values: (Exercise | Routine)[]) => write(async () => {
-  const tx = db.transaction(store, 'readwrite')
-  for (const v of values) tx.store.put(v)
-  await tx.done
-})
-export const remove = (store: List, key: string) => write(() => db.delete(store, key))
-export const saveSettings = (s: Settings) => write(() => db.put('kv', s, 'settings'))
+/** Commits right away instead of waiting for the browser to notice, so closing the app straight after a tap is safe. */
+function now(store: List | 'kv', job: (s: { put(v: unknown, k?: string): unknown; delete(k: string): unknown }) => void) {
+  return write(async () => {
+    const tx = db.transaction(store, 'readwrite')
+    job(tx.store as any)
+    tx.commit()
+    await tx.done
+  })
+}
+export const put = (store: List, value: Exercise | Routine | Session | SleepNight) => now(store, (s) => s.put(value))
+export const putAll = (store: List, values: (Exercise | Routine)[]) => now(store, (s) => { for (const v of values) s.put(v) })
+export const remove = (store: List, key: string) => now(store, (s) => s.delete(key))
+export const saveSettings = (v: Settings) => now('kv', (s) => s.put(v, 'settings'))
 export function saveDraft(d: Draft | null) {
   mirror(d)
-  return write<unknown>(() => (d ? db.put('kv', d, 'draft') : db.delete('kv', 'draft')))
+  return now('kv', (s) => { d ? s.put(d, 'draft') : s.delete('draft') })
 }
 /** Stores the finished workout and clears the draft in one step: either both happen or neither. */
 export async function finish(s: Session, settings: Settings): Promise<boolean> {

@@ -5,6 +5,7 @@ import { offline } from './scripts/offline-plugin.mjs'
 export default defineConfig({
   base: './',
   plugins: [preact(), offline()],
-  build: { target: 'es2022', assetsInlineLimit: 0 },
+  define: { __VERSION__: JSON.stringify(process.env.npm_package_version ?? '0') },
+  build: { target: 'es2022', cssTarget: 'safari16', assetsInlineLimit: 0 },
   test: { include: ['tests/**/*.test.ts'] },
 } as any)
