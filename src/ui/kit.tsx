@@ -117,7 +117,7 @@ function useDragDown(ref: RefObject<HTMLDivElement | null>, onClose: () => void)
 
 /* ---------- questions, menus, toasts: callable from anywhere ---------- */
 interface Ask { title: string; body?: string; yes: string; no?: string; done: (ok: boolean) => void }
-interface Menu { title?: string; items: { label: string; icon: string; run: () => void; off?: boolean }[] }
+interface Menu { title?: string; items: { label: string; icon?: string; /** a letter in place of the icon */ mark?: string; /** the current choice */ on?: boolean; run: () => void; off?: boolean }[] }
 const asking = signal<Ask | null>(null)
 const menuing = signal<Menu | null>(null)
 const toasting = signal<{ text: string; action?: { label: string; run: () => void }; key: number } | null>(null)
@@ -145,7 +145,7 @@ export function Overlays() {
         <>
           {m.title && <div class="label clip" style="margin:0 0 10px 4px">{m.title}</div>}
           <div class="list">{m.items.map((i) => (
-            <button key={i.label} class="row" disabled={i.off} style={i.off ? 'opacity:.35' : ''} onClick={() => close(i.run)}><Icon n={i.icon} s={22} /><span class="grow">{i.label}</span></button>
+            <button key={i.label} class="row" disabled={i.off} style={i.off ? 'opacity:.35' : ''} aria-current={i.on || undefined} onClick={() => close(i.run)}>{i.icon ? <Icon n={i.icon} s={22} /> : <span class="menu-mark num" aria-hidden="true">{i.mark}</span>}<span class="grow">{i.label}</span>{i.on && <Icon n="check" s={20} w={2.4} />}</button>
           ))}</div>
         </>)}</Sheet>}
       {t && createPortal(<div class="toast" role="status" key={t.key}><span>{t.text}</span>{t.action && <button onClick={() => { toasting.value = null; t.action!.run() }}>{t.action.label}</button>}</div>, document.getElementById('overlays')!)}

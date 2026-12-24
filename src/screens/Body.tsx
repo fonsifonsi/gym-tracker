@@ -86,7 +86,7 @@ export default function Body() {
             <span class="muted num" style="width:92px;text-align:right;font:var(--t-foot)">{mode.value === 'fatigue' ? tired(fat[m]) : `${fmtNum(sets[m])} of ${CONFIG.weeklyTargets[m]} sets`}</span>
           </button>)
       })}</div>
-      <p class="muted" style="font:var(--t-foot);margin:10px 4px 0">{mode.value === 'fatigue' ? 'Counts sets from the last 3 days, recent ones more, and last night\'s sleep.' : 'Main muscles count a full set, helping muscles half a set. Targets are starting points.'}</p>
+      <p class="muted" style="font:var(--t-foot);margin:10px 4px 0">{mode.value === 'fatigue' ? 'Counts sets from the last 3 days, recent ones more, and last night\'s sleep.' : 'Main muscles count a full set, helping muscles half a set. Drop sets count half. Targets are starting points.'}</p>
       {sizing && <SizeSheet onClose={() => setSizing(false)} />}
     </Page>
   )

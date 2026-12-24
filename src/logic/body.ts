@@ -4,10 +4,11 @@ import { MUSCLES } from '../types'
 import { addDays } from './dates'
 import { gradeNight } from './sleep'
 
-type ByMuscle = Record<Muscle, number>
-const zero = () => Object.fromEntries(MUSCLES.map(([k]) => [k, 0])) as ByMuscle
+export type ByMuscle = Record<Muscle, number>
+export const zero = () => Object.fromEntries(MUSCLES.map(([k]) => [k, 0])) as ByMuscle
 
-function eachSet(sessions: Session[], get: (id: string) => Exercise | undefined, use: (m: Muscle, share: number, at: number) => void) {
+/** Every checked set, once per muscle it trains, with how much of a set it counts for. */
+export function eachSet(sessions: Session[], get: (id: string) => Exercise | undefined, use: (m: Muscle, share: number, at: number, s: Session) => void) {
   for (const s of sessions)
     for (const e of s.exercises) {
       const ex = get(e.exerciseId)
@@ -15,8 +16,9 @@ function eachSet(sessions: Session[], get: (id: string) => Exercise | undefined,
       for (const set of e.sets) {
         if (!set.done) continue
         const at = set.doneAt ?? s.endedAt
-        ex.primary.forEach((m) => use(m, 1, at))
-        ex.secondary.forEach((m) => use(m, CONFIG.secondaryMuscleShare, at))
+        const k = set.kind === 'drop' ? CONFIG.dropSetShare : 1
+        ex.primary.forEach((m) => use(m, k, at, s))
+        ex.secondary.forEach((m) => use(m, k * CONFIG.secondaryMuscleShare, at, s))
       }
     }
 }

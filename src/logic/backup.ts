@@ -13,7 +13,7 @@ export function defaultSettings(now: number): Settings {
   return {
     theme: 'auto', unit: 'lb', redGap: CONFIG.redDayGap, mode: 'rotation', scheduleLog: [], nextRoutineId: null,
     restSeconds: CONFIG.restDefault, restAuto: true, restSound: true, keepAwake: true,
-    backupReminder: true, lastBackupAt: null, backupSnoozedAt: null, sleepSkipped: null,
+    backupReminder: true, lastBackupAt: null, backupSnoozedAt: null, sleepSkipped: null, recapSeen: null,
     welcomed: false, installHintDismissed: false,
     zoneLevels: Object.fromEntries(ZONES.map(([k]) => [k, CONFIG.zoneDefault])) as Settings['zoneLevels'],
     firstUsedAt: now,
@@ -60,7 +60,7 @@ const muscleKeys: string[] = MUSCLES.map(([k]) => k)
 function checkExercises(list: unknown, what: string) {
   for (const e of arr(list, what)) {
     if (!isStr(e.id) || !isStr(e.exerciseId)) bad(what)
-    for (const s of arr(e.sets, `${what} sets`)) if (!isStr(s.id) || !numOrNull(s.weight) || !numOrNull(s.reps) || typeof (s as WorkSet).done !== 'boolean') bad(`${what} sets`)
+    for (const s of arr(e.sets, `${what} sets`)) if (!isStr(s.id) || !numOrNull(s.weight) || !numOrNull(s.reps) || typeof (s as WorkSet).done !== 'boolean' || ![undefined, 'drop', 'fail'].includes(s.kind)) bad(`${what} sets`)
   }
 }
 function checkSession(s: Loose, what: string) {

@@ -1,6 +1,6 @@
 import { CONFIG } from '../config'
 import { fmtLong, fmtMonth, fmtRelative, fmtYear } from '../logic/dates'
-import { countSets, draftForEdit, draftFromSession, fmtClock, fmtSet, lastSets, minutesOf, trend, volume } from '../logic/workout'
+import { countSets, draftForEdit, draftFromSession, fmtClock, fmtSet, lastSets, KIND_TEXT, minutesOf, setTrend, volume } from '../logic/workout'
 import { back, go } from '../router'
 import { deleteSession, draft, exerciseById, recentSessions, sessions, setDraft, settings, today } from '../store'
 import type { Exercise, Session } from '../types'
@@ -29,9 +29,9 @@ function ExerciseLines({ s }: { s: Session }) {
         <Thumb ex={ex} />
         <span class="grow"><div class="clip2" style="font:var(--t-strong)">{ex.name}</div><div class="muted" style="font:var(--t-foot)">{ex.equipment}</div>
           <div style="display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font:var(--t-sub)" class="num">{e.sets.map((x, i) => {
-            const w = trend(x.weight, last?.[i]?.weight), r = trend(x.reps, last?.[i]?.reps)
+            const w = setTrend(x, last?.[i], 'weight'), r = setTrend(x, last?.[i], 'reps')
             const t = w && w.dir !== 'same' ? w : r && r.dir !== 'same' ? r : null
-            return <span key={x.id} style="display:inline-flex;align-items:center;gap:4px">{fmtSet(x, ex)}{t && <span style={`color:var(--${t.dir === 'up' ? 'accent' : 'ink-2'})`}><Tri up={t.dir === 'up'} /></span>}</span>
+            return <span key={x.id} style="display:inline-flex;align-items:center;gap:4px">{fmtSet(x, ex)}{x.kind && <span class="muted" style="font:var(--t-foot)">{KIND_TEXT[x.kind]}</span>}{t && <span style={`color:var(--${t.dir === 'up' ? 'accent' : 'ink-2'})`}><Tri up={t.dir === 'up'} /></span>}</span>
           })}</div>
           {e.note && <div class="muted" style="font:var(--t-sub);margin-top:6px;overflow-wrap:anywhere">{e.note}</div>}</span>
       </button></div>)
@@ -69,7 +69,7 @@ export function Done({ id }: { id: string }) {
   let ups = 0
   for (const e of s.exercises) {
     const last = lastSets(sessions.value, e.exerciseId, s.startedAt)
-    e.sets.forEach((x, i) => { const w = trend(x.weight, last?.[i]?.weight), r = trend(x.reps, last?.[i]?.reps); if (w?.dir === 'up' || (w?.dir !== 'down' && r?.dir === 'up')) ups++ })
+    e.sets.forEach((x, i) => { const w = setTrend(x, last?.[i], 'weight'), r = setTrend(x, last?.[i], 'reps'); if (w?.dir === 'up' || (w?.dir !== 'down' && r?.dir === 'up')) ups++ })
   }
   const next = settings.value.mode === 'rotation' ? nextName(settings.value.nextRoutineId) : undefined
   return (
@@ -129,7 +129,7 @@ export function ExercisePage({ id }: { id: string }) {
       </div>
       <div class="section-head" style="margin-top:24px"><h2>History</h2></div>
       {past.length ? <div class="list">{past.map(({ s, e }) => (
-        <button key={e.id} class="row" onClick={() => go(`session/${s.id}`)}><span class="grow"><div style="font:var(--t-strong)">{fmtRelative(s.date, today.value)}</div><div class="num muted" style="font:var(--t-sub);margin-top:2px">{e.sets.map((x) => fmtSet(x, ex)).join(', ')}</div></span><span class="muted"><Icon n="right" s={16} /></span></button>))}</div>
+        <button key={e.id} class="row" onClick={() => go(`session/${s.id}`)}><span class="grow"><div style="font:var(--t-strong)">{fmtRelative(s.date, today.value)}</div><div class="num muted" style="font:var(--t-sub);margin-top:2px">{e.sets.map((x) => fmtSet(x, ex) + (x.kind ? ` ${KIND_TEXT[x.kind]}` : '')).join(', ')}</div></span><span class="muted"><Icon n="right" s={16} /></span></button>))}</div>
         : <Empty icon="history" title="Not done yet" body="Your sets show up here after the first workout with it." />}
       {edit && <ExerciseForm old={ex} onClose={() => setEdit(false)} onDeleted={() => { back('library'); toast('Exercise deleted') }} />}
     </Page>

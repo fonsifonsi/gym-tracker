@@ -41,7 +41,9 @@ export interface Routine {
   sample?: boolean
 }
 
-export interface WorkSet { id: string; weight: number | null; reps: number | null; done: boolean; doneAt?: number }
+/** No kind = a normal set. */
+export type SetKind = 'drop' | 'fail'
+export interface WorkSet { id: string; weight: number | null; reps: number | null; done: boolean; doneAt?: number; kind?: SetKind }
 export interface SessionExercise { id: string; exerciseId: string; sets: WorkSet[]; note?: string }
 export interface Session {
   id: string
@@ -93,6 +95,8 @@ export interface Settings {
   lastBackupAt: number | null
   backupSnoozedAt: number | null
   sleepSkipped: string | null
+  /** first day of the last week whose recap was opened or dismissed */
+  recapSeen: string | null
   welcomed: boolean
   installHintDismissed: boolean
   zoneLevels: ZoneLevels

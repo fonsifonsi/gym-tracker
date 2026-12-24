@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { CONFIG } from '../config'
-import { countSets, fmtClock, fmtNum, fmtSet, lastSets, moveItem, parseNumber, prefillSets, stepWeight, trend, uid, type Trend } from '../logic/workout'
+import { countSets, fmtClock, fmtNum, fmtSet, lastSets, moveItem, parseNumber, prefillSets, setTrend, stepWeight, uid, type Trend } from '../logic/workout'
 import { fmtShort } from '../logic/dates'
 import { back, go } from '../router'
 import { draft, exerciseById, finishWorkout, orderedRoutines, sessions, setDraft, settings } from '../store'
-import type { Draft, SessionExercise, WorkSet } from '../types'
+import type { Draft, SessionExercise, SetKind, WorkSet } from '../types'
 import { beep, keepAwake, unlockSound } from '../ui/device'
 import { Icon, Tri } from '../ui/icons'
 import { ask, Empty, menu, Page, Thumb, toast } from '../ui/kit'
@@ -21,6 +21,8 @@ function useTick(ms: number) {
   useEffect(() => { const t = setInterval(() => set((n) => n + 1), ms); return () => clearInterval(t) }, [ms])
 }
 const Elapsed = ({ from }: { from: number }) => { useTick(1000); return <span class="num" role="timer">{fmtClock((Date.now() - from) / 1000)}</span> }
+
+const KINDS: [SetKind | undefined, string, string][] = [[undefined, 'Normal set', ''], ['drop', 'Drop set', 'D'], ['fail', 'To failure', 'F']]
 
 /** The number box with its stepper stays open until another box or a check is tapped, so the page never jumps under a finger. */
 export type Active = { set: string; field: 'weight' | 'reps' } | null
@@ -62,7 +64,10 @@ export function Workout() {
     const on = !s.done
     patchSet(e.id, s.id, { done: on, doneAt: on ? (editing ? s.doneAt ?? d.editing!.endedAt : Date.now()) : undefined })
     const left = countSets(draft.value!.exercises)
-    if (on && !editing && settings.value.restAuto && left.done < left.total) {
+    // A drop set follows right away, without rest.
+    const following = e.sets[e.sets.findIndex((x) => x.id === s.id) + 1]
+    if (on && following?.kind === 'drop' && !following.done) update((x) => ({ ...x, rest: null }))
+    else if (on && !editing && settings.value.restAuto && left.done < left.total) {
       const seconds = settings.value.restSeconds
       update((x) => ({ ...x, rest: { endAt: Date.now() + seconds * 1000, total: seconds } }))
     } else if (on && left.done === left.total) update((x) => ({ ...x, rest: null }))
@@ -132,7 +137,7 @@ function ExerciseCard({ e, startedAt, active, setActive, onCheck, onMenu, noting
   }
   const addSet = () => patchExercise(e.id, (x) => {
     const i = x.sets.length, prev = x.sets.at(-1), old = last?.[i]
-    return { ...x, sets: [...x.sets, { id: uid(), weight: old?.weight ?? prev?.weight ?? null, reps: old?.reps ?? prev?.reps ?? (ex.timed ? CONFIG.defaultSeconds : CONFIG.defaultReps), done: false }] }
+    return { ...x, sets: [...x.sets, { id: uid(), weight: old?.weight ?? prev?.weight ?? null, reps: old?.reps ?? prev?.reps ?? (ex.timed ? CONFIG.defaultSeconds : CONFIG.defaultReps), done: false, ...(old?.kind === 'drop' ? { kind: 'drop' as const } : {}) }] }
   })
   return (
     <section class="ex" aria-label={`${ex.name}, ${ex.equipment}`}>
@@ -148,10 +153,13 @@ function ExerciseCard({ e, startedAt, active, setActive, onCheck, onMenu, noting
           const on = active?.set === s.id
           return [
             <div key={s.id} class={`set ${s.done ? 'done' : ''}`} data-testid="set">
-              <button class="set-no num" aria-label={`Set ${i + 1} options`} onClick={() => menu({ title: `Set ${i + 1}`, items: [{ label: 'Remove this set', icon: 'trash', run: () => removeSet(s, i + 1) }] })}>{i + 1}</button>
+              <button class={`set-no num ${s.kind ? 'marked' : ''}`} aria-label={`Set ${i + 1}${s.kind ? `, ${KINDS.find(([k]) => k === s.kind)![1].toLowerCase()},` : ''} options`} onClick={() => menu({ title: `Set ${i + 1}`, items: [
+                ...KINDS.map(([kind, label, mark]) => ({ label, mark: mark || String(i + 1), on: s.kind === kind, run: () => patchSet(e.id, s.id, { kind }) })),
+                { label: 'Remove this set', icon: 'trash', run: () => removeSet(s, i + 1) },
+              ] })}>{KINDS.find(([k]) => k === s.kind)![2] || i + 1}</button>
               <span class="last num clip">{before ? fmtSet(before, ex).replace(' reps', '') : '–'}</span>
-              <NumberCell label={`Set ${i + 1} weight in lb`} value={s.weight} placeholder={ex.bw ? 'BW' : '–'} t={trend(s.weight, before?.weight)} onFocus={() => setActive({ set: s.id, field: 'weight' })} onChange={(weight) => patchSet(e.id, s.id, { weight })} />
-              <NumberCell whole label={`Set ${i + 1} ${ex.timed ? 'seconds' : 'reps'}`} value={s.reps} placeholder="–" t={trend(s.reps, before?.reps)} onFocus={() => setActive({ set: s.id, field: 'reps' })} onChange={(reps) => patchSet(e.id, s.id, { reps })} />
+              <NumberCell label={`Set ${i + 1} weight in lb`} value={s.weight} placeholder={ex.bw ? 'BW' : '–'} t={setTrend(s, before, 'weight')} onFocus={() => setActive({ set: s.id, field: 'weight' })} onChange={(weight) => patchSet(e.id, s.id, { weight })} />
+              <NumberCell whole label={`Set ${i + 1} ${ex.timed ? 'seconds' : 'reps'}`} value={s.reps} placeholder="–" t={setTrend(s, before, 'reps')} onFocus={() => setActive({ set: s.id, field: 'reps' })} onChange={(reps) => patchSet(e.id, s.id, { reps })} />
               <button class="check" role="checkbox" aria-checked={s.done} aria-label={`Set ${i + 1} done`} onClick={() => onCheck(s)}><i><Icon n="check" s={20} w={3} /></i></button>
             </div>,
             on && <Nudge key={`${s.id}n`} timed={!!ex.timed} field={active!.field} s={s} onChange={(p) => patchSet(e.id, s.id, p)} />,

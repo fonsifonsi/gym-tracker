@@ -15,11 +15,16 @@ export function lastSets(sessions: Session[], exerciseId: string, before = Infin
   return best?.sets ?? null
 }
 
-/** Set i starts from set i of last time. Extra sets copy the last one. Never done before: empty weight, target reps. */
+/** Drop sets come back next time. "To failure" does not: that is how a set went, not a plan. */
+const keepKind = (s: WorkSet | undefined): Pick<WorkSet, 'kind'> => (s?.kind === 'drop' ? { kind: 'drop' } : {})
+
+/** Set i starts from set i of last time. Extra sets copy the last one, and drop sets that followed the last set come along. Never done before: empty weight, target reps. */
 export function prefillSets(count: number, targetReps: number, last: WorkSet[] | null): WorkSet[] {
-  return Array.from({ length: count }, (_, i) => {
+  let n = count
+  while (n > 0 && n < CONFIG.maxSets && last?.[n]?.kind === 'drop') n++
+  return Array.from({ length: n }, (_, i) => {
     const from = last?.[Math.min(i, last.length - 1)]
-    return { id: uid(), weight: from?.weight ?? null, reps: from?.reps ?? targetReps, done: false }
+    return { id: uid(), weight: from?.weight ?? null, reps: from?.reps ?? targetReps, done: false, ...keepKind(last?.[i]) }
   })
 }
 
@@ -37,7 +42,7 @@ export function draftFromSession(s: Session, now: number): Draft {
     ...blank(now, s.name, s.routineId, s.cover),
     exercises: s.exercises.map((e) => ({
       id: uid(), exerciseId: e.exerciseId,
-      sets: e.sets.map((x) => ({ id: uid(), weight: x.weight, reps: x.reps, done: false })),
+      sets: e.sets.map((x) => ({ id: uid(), weight: x.weight, reps: x.reps, done: false, ...keepKind(x) })),
     })),
   }
 }
@@ -76,6 +81,12 @@ export function trend(now: number | null, before: number | null | undefined): Tr
   return { dir: diff > 0 ? 'up' : diff < 0 ? 'down' : 'same', diff: Math.abs(diff) }
 }
 
+/** Same set last time. A drop set is only compared with a drop set. */
+export function setTrend(s: WorkSet, before: WorkSet | undefined, field: 'weight' | 'reps'): Trend {
+  if (!before || (s.kind === 'drop') !== (before.kind === 'drop')) return null
+  return trend(s[field], before[field])
+}
+
 /** "135.5", "1,25" or "" typed by the user. Returns undefined when it is not a usable number. */
 export function parseNumber(text: string, whole = false): number | null | undefined {
   const t = text.trim().replace(',', '.')
@@ -95,6 +106,8 @@ export function fmtSet(s: Pick<WorkSet, 'weight' | 'reps'>, ex?: Pick<Exercise, 
   if (!s.weight) return ex?.bw || s.weight === null ? (ex?.timed ? reps : `${reps} reps`) : `0 × ${reps}`
   return ex?.bw ? `+${fmtNum(s.weight)} × ${reps}` : `${fmtNum(s.weight)} × ${reps}`
 }
+
+export const KIND_TEXT = { drop: 'drop', fail: 'failure' } as const
 
 /** Total weight moved in lb. Timed sets have no reps, so they are left out. */
 export function volume(ex: SessionExercise[], isTimed: (id: string) => boolean): number {

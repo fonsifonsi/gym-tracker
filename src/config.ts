@@ -48,6 +48,8 @@ export const CONFIG = {
   /** Body tab */
   setsWindowDays: 7,
   secondaryMuscleShare: 0.5,
+  /** A drop set counts as this much of a set, for muscle totals and fatigue. */
+  dropSetShare: 0.5,
   weeklyTargets: {
     traps: 8, front_delts: 6, rear_delts: 8, chest: 12, upper_back: 12, lats: 12, lower_back: 6,
     biceps: 10, triceps: 10, forearms: 6, abs: 10, obliques: 6, glutes: 10, quads: 12,
@@ -65,4 +67,19 @@ export const CONFIG = {
     previousNightShare: 0.25,
   },
   zoneDefault: 6,
+
+  /** Progress tab, exercise charts and weekly recap */
+  progress: {
+    /** Sets with more reps say little about the most you could lift once. */
+    estimateMaxReps: 15,
+    weeks: 8,
+    topLifts: 6,
+    shortRangeDays: 91,
+    repRows: 8,
+    /** Sleep and lifting: each lift is compared with the average of this many times before it. */
+    compareWith: 3,
+    minWorkoutsEach: 4,
+    /** Smaller differences, in percent, are called "no clear difference". */
+    clearDifference: 1,
+  },
 } as const
