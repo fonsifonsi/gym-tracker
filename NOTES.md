@@ -40,6 +40,7 @@
 
 ### Body tab
 - It shows sets of the last 7 days against a weekly target, or fatigue from the last 3 days. Targets and fatigue strength are my starting guesses (`src/config.ts`).
+- In dark mode the figure colors are brighter than in your handoff, because the darkest ones were hard to see. Light mode uses your colors.
 - Size is set by hand from 1 to 10. Everything starts at 6, your figure.
 - "Compare with start" is not built.
 
