@@ -1,0 +1,151 @@
+# name | body part | equipment | gif id | primary muscles | secondary muscles | flags (bw = body weight, sec = timed)
+Bench Press|Chest|Barbell|EIeI8Vf|chest|triceps,front_delts|
+Bench Press|Chest|Dumbbell|SpYC0Kp|chest|triceps,front_delts|
+Bench Press|Chest|Smith Machine|trqKQv2|chest|triceps,front_delts|
+Incline Bench Press|Chest|Barbell|3TZduzM|chest|front_delts,triceps|
+Incline Bench Press|Chest|Dumbbell|ns0SIbU|chest|front_delts,triceps|
+Incline Bench Press|Chest|Smith Machine|5v7KYld|chest|front_delts,triceps|
+Decline Bench Press|Chest|Barbell|GrO65fd|chest|triceps|
+Chest Press|Chest|Machine|DOoWcnA|chest|triceps,front_delts|
+Incline Chest Press|Chest|Machine|jHAnWmT|chest|front_delts,triceps|
+Chest Fly|Chest|Machine|v3xmPAR|chest|front_delts|
+Chest Fly|Chest|Dumbbell|yz9nUhF|chest|front_delts|
+Chest Fly|Chest|Cable|xLYSdtg|chest|front_delts|
+Incline Fly|Chest|Dumbbell|ESOd5Pl|chest|front_delts|
+Cable Crossover|Chest|Cable|0CXGHya|chest|front_delts|
+Low Cable Fly|Chest|Cable|FVmZVhk|chest|front_delts|
+Pullover|Chest|Dumbbell|9XjtHvS|chest,lats|triceps|
+Push-Up|Chest|Bodyweight|I4hDWkc|chest|triceps,front_delts|bw
+Decline Push-Up|Chest|Bodyweight|i5cEhka|chest|front_delts,triceps|bw
+Diamond Push-Up|Arms|Bodyweight|soIB2rj|triceps|chest,front_delts|bw
+Chest Dip|Chest|Bodyweight|9WTm7dq|chest|triceps,front_delts|bw
+Chest Dip|Chest|Assisted Machine|PAgTVaK|chest|triceps,front_delts|
+Lat Pulldown|Back|Cable|RVwzP10|lats|biceps,upper_back|
+Lat Pulldown|Back|Machine|7F1DVzn|lats|biceps,upper_back|
+Close-Grip Pulldown|Back|Cable|4c9BhzB|lats|biceps,upper_back|
+Underhand Pulldown|Back|Cable|xBYcQHj|lats|biceps,upper_back|
+One-Arm Pulldown|Back|Cable|U5INZY6|lats|biceps|
+Straight-Arm Pulldown|Back|Cable|x69MAlq|lats|triceps|
+Pull-Up|Back|Bodyweight|lBDjFxJ|lats|biceps,upper_back|bw
+Pull-Up|Back|Weighted|HMzLjXx|lats|biceps,upper_back|
+Pull-Up|Back|Assisted Machine|kiJ4Z2K|lats|biceps,upper_back|
+Neutral-Grip Pull-Up|Back|Bodyweight|0V2YQjW|lats|biceps,upper_back|bw
+Chin-Up|Back|Bodyweight|T2mxWqc|lats,biceps|upper_back|bw
+Chin-Up|Back|Assisted Machine|MaMuGH6|lats,biceps|upper_back|
+Bent-Over Row|Back|Barbell|eZyBC3j|upper_back,lats|biceps,lower_back|
+Bent-Over Row|Back|Dumbbell|BJ0Hz5L|upper_back,lats|biceps,lower_back|
+Pendlay Row|Back|Barbell|r0z6xzQ|upper_back,lats|biceps,lower_back|
+One-Arm Row|Back|Dumbbell|C0MA9bC|lats,upper_back|biceps|
+Seated Row|Back|Cable|fUBheHs|upper_back,lats|biceps|
+Seated Row|Back|Machine|7I6LNUG|upper_back,lats|biceps|
+High Row|Back|Machine|nZZZy9m|upper_back,lats|biceps|
+T-Bar Row|Back|T-Bar|aaXr7ld|upper_back,lats|biceps,lower_back|
+Chest-Supported Row|Back|Dumbbell|7vG5o25|upper_back,lats|biceps,rear_delts|
+Inverted Row|Back|Bodyweight|bZGHsAZ|upper_back,lats|biceps|bw
+Shrug|Back|Barbell|dG7tG5y|traps|forearms|
+Shrug|Back|Dumbbell|NJzBsGJ|traps|forearms|
+Back Extension|Back|Bodyweight|zhMwOwE|lower_back|glutes,hamstrings|bw
+Deadlift|Back|Barbell|ila4NZS|glutes,lower_back,hamstrings|traps,forearms,quads|
+Deadlift|Back|Trap Bar|jQGwmxN|glutes,quads|hamstrings,lower_back,traps|
+Rack Pull|Back|Barbell|za9Ni4z|lower_back,glutes|traps,hamstrings,forearms|
+Shoulder Press|Shoulders|Barbell|kTbSH9h|front_delts|triceps|
+Shoulder Press|Shoulders|Dumbbell|znQUdHY|front_delts|triceps|
+Shoulder Press|Shoulders|Machine|CggQhII|front_delts|triceps|
+Shoulder Press|Shoulders|Smith Machine|xUwnBMT|front_delts|triceps|
+Overhead Press|Shoulders|Barbell|Kyd9Rz5|front_delts|triceps,traps|
+Overhead Press|Shoulders|Dumbbell|A6wtbuL|front_delts|triceps,traps|
+Arnold Press|Shoulders|Dumbbell|Xy4jlWA|front_delts|triceps|
+Lateral Raise|Shoulders|Dumbbell|DsgkuIt|front_delts|traps|
+Lateral Raise|Shoulders|Machine|dRTfGZT|front_delts|traps|
+Lateral Raise|Shoulders|Cable|wEulIzp|front_delts|traps|
+Front Raise|Shoulders|Dumbbell|3eGE2JC|front_delts||
+Rear Delt Fly|Shoulders|Dumbbell|EAs3xL9|rear_delts|upper_back|
+Rear Delt Fly|Shoulders|Machine|myfUsKf|rear_delts|upper_back|
+Rear Delt Fly|Shoulders|Cable|P5p0j8B|rear_delts|upper_back|
+Face Pull|Shoulders|Cable|wqNPGCg|rear_delts|upper_back,traps|
+Upright Row|Shoulders|Barbell|UDlhcO8|front_delts,traps|biceps|
+Upright Row|Shoulders|Cable|cALKspW|front_delts,traps|biceps|
+Curl|Arms|Barbell|25GPyDY|biceps|forearms|
+Curl|Arms|Dumbbell|NbVPDMW|biceps|forearms|
+Curl|Arms|EZ Bar|6TG6x2w|biceps|forearms|
+Curl|Arms|Cable|G08RZcQ|biceps|forearms|
+Curl|Arms|Machine|q6y3OhV|biceps|forearms|
+Hammer Curl|Arms|Dumbbell|slDvUAU|biceps,forearms||
+Hammer Curl|Arms|Cable Rope|HPlPoQA|biceps,forearms||
+Incline Curl|Arms|Dumbbell|F3xgbjF|biceps|forearms|
+Preacher Curl|Arms|EZ Bar|hacCyUv|biceps|forearms|
+Preacher Curl|Arms|Dumbbell|jivWf8n|biceps|forearms|
+Preacher Curl|Arms|Machine|b6hQYMb|biceps|forearms|
+Concentration Curl|Arms|Dumbbell|gvsWLQw|biceps|forearms|
+Reverse Curl|Arms|Barbell|xNrS20v|forearms|biceps|
+Triceps Pushdown|Arms|Cable Rope|dU605di|triceps||
+Triceps Pushdown|Arms|Cable|3ZflifB|triceps||
+Triceps Pushdown|Arms|Cable V-Bar|gAwDzB3|triceps||
+One-Arm Pushdown|Arms|Cable|qRZ5S1N|triceps||
+Overhead Triceps Extension|Arms|Cable Rope|2IxROQ1|triceps||
+Overhead Triceps Extension|Arms|Dumbbell|kont8Ut|triceps||
+Overhead Triceps Extension|Arms|EZ Bar|iaapw0g|triceps||
+Skull Crusher|Arms|Barbell|h8LFzo9|triceps||
+Skull Crusher|Arms|Dumbbell|mpKZGWz|triceps||
+Close-Grip Bench Press|Arms|Barbell|J6Dx1Mu|triceps|chest,front_delts|
+Triceps Kickback|Arms|Dumbbell|W6PxUkg|triceps||
+Triceps Dip|Arms|Bodyweight|X6C6i5Y|triceps|chest,front_delts|bw
+Triceps Dip|Arms|Weighted|K1vlode|triceps|chest,front_delts|
+Triceps Dip|Arms|Machine|BRImeP8|triceps|chest|
+Bench Dip|Arms|Bodyweight|RrLske5|triceps|chest,front_delts|bw
+Triceps Extension|Arms|Machine|Ser9eQp|triceps||
+Wrist Curl|Arms|Barbell|SJAA2IQ|forearms||
+Reverse Wrist Curl|Arms|Barbell|yzYH9pI|forearms||
+Farmer's Walk|Arms|Dumbbell|qPEzJjA|forearms,traps|abs|sec
+Squat|Legs|Barbell|qXTaZnJ|quads,glutes|lower_back,adductors,hamstrings|
+Squat|Legs|Smith Machine|jFtipLl|quads,glutes|adductors|
+Front Squat|Legs|Barbell|zG0zs85|quads|glutes,abs,upper_back|
+Goblet Squat|Legs|Dumbbell|yn8yg1r|quads,glutes|adductors,abs|
+Hack Squat|Legs|Machine|Qa55kX1|quads|glutes|
+Leg Press|Legs|Machine|10Z2DXU|quads,glutes|adductors,hamstrings|
+Single-Leg Press|Legs|Machine|WWD6FzI|quads,glutes|adductors,hamstrings|
+Leg Extension|Legs|Machine|my33uHU|quads||
+Seated Leg Curl|Legs|Machine|Zg3XY7P|hamstrings|calves|
+Lying Leg Curl|Legs|Machine|17lJ1kr|hamstrings|calves|
+Romanian Deadlift|Legs|Barbell|wQ2c4XD|hamstrings,glutes|lower_back,forearms|
+Romanian Deadlift|Legs|Dumbbell|rR0LJzx|hamstrings,glutes|lower_back,forearms|
+Sumo Deadlift|Legs|Barbell|KgI0tqW|glutes,adductors|quads,hamstrings,lower_back|
+Good Morning|Legs|Barbell|XlZ4lAC|hamstrings,lower_back|glutes|
+Lunge|Legs|Dumbbell|RRWFUcw|quads,glutes|hamstrings,adductors|
+Walking Lunge|Legs|Bodyweight|IZVHb27|quads,glutes|hamstrings,adductors|bw
+Reverse Lunge|Legs|Dumbbell|SSsBDwB|quads,glutes|hamstrings,adductors|
+Bulgarian Split Squat|Legs|Dumbbell|qx4fgX7|quads,glutes|hamstrings,adductors|
+Bulgarian Split Squat|Legs|Bodyweight|6YUfHPL|quads,glutes|hamstrings,adductors|bw
+Step-Up|Legs|Dumbbell|aXtJhlg|quads,glutes|hamstrings|
+Glute-Ham Raise|Legs|Bodyweight|Vvwjz6N|hamstrings|glutes,lower_back|bw
+Standing Calf Raise|Legs|Machine|ykUOVze|calves||
+Standing Calf Raise|Legs|Dumbbell|dPmaUaU|calves||
+Standing Calf Raise|Legs|Bodyweight|bJYHBIN|calves||bw
+Seated Calf Raise|Legs|Machine|bOOdeyc|calves||
+Calf Press|Legs|Machine|ykHcWme|calves||
+Hip Adduction|Legs|Machine|oHsrypV|adductors||
+Hip Thrust|Glutes|Barbell|SNFfUff|glutes|hamstrings,quads|
+Glute Bridge|Glutes|Bodyweight|u0cNiij|glutes|hamstrings|bw
+Hip Abduction|Glutes|Machine|CHpahtl|glutes||
+Cable Pull-Through|Glutes|Cable|OM46QHm|glutes|hamstrings,lower_back|
+Glute Kickback|Glutes|Cable|Kpajagk|glutes|hamstrings|
+Kettlebell Swing|Glutes|Kettlebell|UHJlbu3|glutes,hamstrings|lower_back,front_delts|
+Cable Crunch|Core|Cable|WW95auq|abs|obliques|
+Crunch|Core|Bodyweight|TFqbd8t|abs||bw
+Crunch|Core|Machine|Wgaz7pm|abs||
+Decline Sit-Up|Core|Bodyweight|QLL2gdc|abs||bw
+Decline Sit-Up|Core|Weighted|EZeDVzO|abs||
+Reverse Crunch|Core|Bodyweight|nCU1Ekp|abs||bw
+Hanging Knee Raise|Core|Bodyweight|I3tsCnC|abs|forearms|bw
+Hanging Leg Raise|Core|Bodyweight|4Ml7QFO|abs|obliques,forearms|bw
+Captain's Chair Leg Raise|Core|Bodyweight|weoDEpH|abs|obliques|bw
+Lying Leg Raise|Core|Bodyweight|WhuFnR7|abs||bw
+Ab Wheel Rollout|Core|Ab Wheel|NAgVB3t|abs|lats,obliques|bw
+Plank|Core|Bodyweight|VBAWRPG|abs|obliques|bw,sec
+Side Plank Dip|Core|Bodyweight|RKjH6Lt|obliques|abs|bw
+Russian Twist|Core|Bodyweight|XVDdcoj|obliques|abs|bw
+Russian Twist|Core|Weighted|WU9BLIs|obliques|abs|
+Side Bend|Core|Dumbbell|IpONWYv|obliques|forearms|
+Cable Woodchop|Core|Cable|fhZQPlV|obliques|abs|
+Dead Bug|Core|Bodyweight|iny3m5y|abs|obliques|bw
+Bicycle Crunch|Core|Bodyweight|1ZFqTDN|abs,obliques||bw
