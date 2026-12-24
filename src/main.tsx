@@ -8,6 +8,7 @@ import { draft, init, status } from './store'
 import { unlockSound } from './ui/device'
 import { fitKeyboard } from './ui/keyboard'
 import { toast } from './ui/kit'
+import { watchUpdates } from './ui/update'
 import './styles/tokens.css'
 import './styles/app.css'
 
@@ -29,18 +30,5 @@ addEventListener('pointerdown', unlockSound, { once: true })
 fitKeyboard()
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  addEventListener('load', async () => {
-    const reg = await navigator.serviceWorker.register('./sw.js').catch(() => null)
-    if (!reg) return
-    const offer = () => {
-      if (!reg.waiting || !navigator.serviceWorker.controller) return
-      toast('A new version is ready', { label: 'Update', run: () => {
-        navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true })
-        reg.waiting?.postMessage('update')
-      } })
-    }
-    offer()
-    reg.addEventListener('updatefound', () => reg.installing?.addEventListener('statechange', offer))
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}) })
-  })
+  addEventListener('load', watchUpdates)
 }

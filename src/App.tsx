@@ -83,10 +83,19 @@ export function App() {
     </>
   )
 }
+/** iPhones keep the old color behind the clock until the bar at the top of the page is laid out again, so unstick it for a moment. */
+function repaintTop() {
+  const nav = document.querySelector<HTMLElement>('.nav')
+  if (!nav) return
+  Object.assign(nav.style, { position: 'relative', top: `${nav.parentElement!.scrollTop}px` })
+  requestAnimationFrame(() => requestAnimationFrame(() => Object.assign(nav.style, { position: '', top: '' })))
+}
 export function applyTheme(dark: boolean) {
   const t = settings.value.theme
   const mode = t === 'auto' ? (dark ? 'dark' : 'light') : t
+  const changed = document.documentElement.dataset.theme !== mode
   document.documentElement.dataset.theme = mode
   document.querySelector('meta[name="theme-color"]')!.setAttribute('content', mode === 'dark' ? '#0c0c0e' : '#f2f2f3')
+  if (changed) repaintTop()
   try { localStorage.setItem('gym-tracker.theme', t) } catch { /* only used to avoid a flash */ }
 }

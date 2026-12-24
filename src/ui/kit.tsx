@@ -120,15 +120,16 @@ interface Ask { title: string; body?: string; yes: string; no?: string; done: (o
 interface Menu { title?: string; items: { label: string; icon?: string; /** a letter in place of the icon */ mark?: string; /** the current choice */ on?: boolean; run: () => void; off?: boolean }[] }
 const asking = signal<Ask | null>(null)
 const menuing = signal<Menu | null>(null)
-const toasting = signal<{ text: string; action?: { label: string; run: () => void }; key: number } | null>(null)
+interface ToastAction { label: string; run: () => void; /** Act when the finger lifts, without waiting for the click. `run` must then allow being called twice. */ onRelease?: boolean }
+const toasting = signal<{ text: string; action?: ToastAction; key: number } | null>(null)
 
 export const ask = (q: Omit<Ask, 'done'>) => new Promise<boolean>((done) => { asking.value = { ...q, done } })
 export const menu = (m: Menu) => { menuing.value = m }
 let timer = 0
-export function toast(text: string, action?: { label: string; run: () => void }) {
+export function toast(text: string, action?: ToastAction, stay = !!action) {
   clearTimeout(timer)
   toasting.value = { text, action, key: Date.now() }
-  if (!action) timer = window.setTimeout(() => { toasting.value = null }, 3200)
+  if (!stay) timer = window.setTimeout(() => { toasting.value = null }, 3200)
 }
 export function Overlays() {
   const q = asking.value, m = menuing.value, t = toasting.value
@@ -148,7 +149,7 @@ export function Overlays() {
             <button key={i.label} class="row" disabled={i.off} style={i.off ? 'opacity:.35' : ''} aria-current={i.on || undefined} onClick={() => close(i.run)}>{i.icon ? <Icon n={i.icon} s={22} /> : <span class="menu-mark num" aria-hidden="true">{i.mark}</span>}<span class="grow">{i.label}</span>{i.on && <Icon n="check" s={20} w={2.4} />}</button>
           ))}</div>
         </>)}</Sheet>}
-      {t && createPortal(<div class="toast" role="status" key={t.key}><span>{t.text}</span>{t.action && <button onClick={() => { toasting.value = null; t.action!.run() }}>{t.action.label}</button>}</div>, document.getElementById('overlays')!)}
+      {t && createPortal(<div class="toast" role="status" key={t.key}><span>{t.text}</span>{t.action && <button onClick={() => { if (!t.action!.onRelease) toasting.value = null; t.action!.run() }} onPointerUp={t.action.onRelease ? t.action.run : undefined}>{t.action.label}</button>}</div>, document.getElementById('overlays')!)}
     </>
   )
 }
