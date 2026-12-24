@@ -15,12 +15,19 @@ function useWidth() {
   return [ref, width] as const
 }
 
-/** Sliding a finger or mouse over a chart picks what is nearest. Up and down still scrolls the page. */
+/** A tap or a sideways slide picks what is nearest. A finger that starts to scroll the page picks nothing. */
+let startX = 0
+let sliding = false
 export const scrub = (pick: (x: number, y: number) => void) => {
-  const at = (e: PointerEvent) => { const r = (e.currentTarget as HTMLElement).getBoundingClientRect(); pick(e.clientX - r.left, e.clientY - r.top) }
+  const at = (e: MouseEvent) => { const r = (e.currentTarget as HTMLElement).getBoundingClientRect(); pick(e.clientX - r.left, e.clientY - r.top) }
   return {
-    onPointerDown: at,
-    onPointerMove: (e: PointerEvent) => { if (e.pointerType === 'mouse' || e.buttons) at(e) },
+    onPointerDown: (e: PointerEvent) => { startX = e.clientX; sliding = false },
+    onPointerMove: (e: PointerEvent) => {
+      if (e.pointerType === 'mouse') return at(e)
+      if (e.buttons && Math.abs(e.clientX - startX) > 8) sliding = true
+      if (sliding && e.buttons) at(e)
+    },
+    onClick: at,
   }
 }
 

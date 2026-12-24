@@ -367,6 +367,17 @@ test('progress: charts, heatmap, sleep, recap card shows once', async ({ page })
   await page.touchscreen.tap(box.x + box.width - 6, box.y + 10)
   await expect(page.getByTestId('heatmap').locator('.fig-info')).toContainText('Chest')
   await expect(page.getByTestId('heatmap').locator('.fig-info')).toContainText('this week')
+  // A finger that scrolls the page over the squares picks nothing, one that slides sideways does
+  const drag = (dx: number, dy: number) => heat.evaluate((el, [dx, dy]) => {
+    const r = el.getBoundingClientRect(), x = r.right - 6, y = r.top + 200
+    const send = (type: string, x: number, y: number) => el.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerType: 'touch', pointerId: 5, buttons: 1, clientX: x, clientY: y }))
+    send('pointerdown', x, y); send('pointermove', x + dx, y + dy); send('pointercancel', x + dx, y + dy)
+  }, [dx, dy])
+  await drag(-2, -12)
+  await expect(page.getByTestId('heatmap').locator('.fig-info')).toContainText('Chest')
+  await drag(-60, 0)
+  await expect(page.getByTestId('heatmap').locator('.fig-info')).not.toContainText('Chest')
+  await page.touchscreen.tap(box.x + box.width - 6, box.y + 10)
   await page.locator('.heat').press('ArrowLeft')
   await expect(page.getByTestId('heatmap').locator('.fig-info')).toContainText('last week')
 
