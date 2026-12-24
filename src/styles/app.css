@@ -323,3 +323,36 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 28p
 
 /* The keyboard covers the home bar, so nothing has to stay clear of it. */
 :root.kb { --safe-b: 0px; }
+
+/* ---------- charts ---------- */
+.readout { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; margin-top: 2px; }
+.readout b { font: 700 28px/34px var(--font); letter-spacing: -.02em; }
+.readout span { font: var(--t-foot); }
+.chart, .heat-grid { touch-action: pan-y; cursor: pointer; }
+.chart { position: relative; border-radius: var(--r-s); }
+.chart svg { position: absolute; inset: 0; overflow: visible; }
+.chart text { font: 400 11px/14px var(--font); fill: var(--ink-2); }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .cross { stroke: var(--ink-3); stroke-width: 1; }
+.line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.spark { overflow: visible; }
+.heat { display: flex; gap: var(--s2); border-radius: var(--r-s); }
+.heat-names { width: 84px; flex: none; }
+.heat-names span { display: block; height: 26px; font: 400 13px/26px var(--font); color: var(--ink-2); }
+.heat-names .on { color: var(--ink); font-weight: 600; }
+.heat-grid { display: grid; grid-template-columns: repeat(var(--cols), 1fr); grid-auto-rows: 26px; }
+.heat-grid i { margin: 1px; border-radius: 5px; background: var(--fill); }
+.heat-grid i.on { outline: 2px solid var(--ink); outline-offset: 0; z-index: 1; }
+.heat-x { display: flex; justify-content: space-between; font: var(--t-foot); margin-top: 6px; }
+.compare { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 20px; }
+.compare > * { padding: 11px 0; }
+.compare .hd { font: var(--t-foot); color: var(--ink-2); padding: 0 0 4px; }
+.compare .n { text-align: right; min-width: 64px; }
+.compare hr { grid-column: 1 / -1; padding: 0; margin: 0; border: 0; height: 1px; background: var(--line); }
+.heat-zero { width: 14px; height: 8px; border-radius: 4px; background: var(--fill); flex: none; }
+.fig-info .heat-zero + .ramp { margin-left: -8px; }
+.tile.flat { background: var(--fill); box-shadow: none; }
+.round:disabled { opacity: .35; }
+.heat:focus-visible, .chart:focus-visible { outline-offset: 6px; }
+@media (max-width: 350px) { .spark { display: none; } }

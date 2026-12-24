@@ -12,27 +12,33 @@ import { Plan } from './screens/Plan'
 import { RoutinePage } from './screens/Routine'
 import { SleepLog } from './screens/Sleep'
 import { Today } from './screens/Today'
+import { WeekPage } from './screens/Week'
 import { MiniBar, RestBar, RestBell, Workout } from './screens/Workout'
 
-/** A Progress tab can be added here later. */
-const TAB_BAR: [Tab, string, string][] = [['today', 'Today', 'today'], ['plan', 'Plan', 'plan'], ['body', 'Body', 'body'], ['calendar', 'Calendar', 'calendar'], ['more', 'More', 'sliders']]
+const TAB_BAR: [Tab, string, string][] = [['today', 'Today', 'today'], ['plan', 'Plan', 'plan'], ['body', 'Body', 'body'], ['calendar', 'Calendar', 'calendar'], ['progress', 'Progress', 'progress']]
 
-/** The figure data is large, so it loads on first use. The service worker has it ready offline. */
-let BodyScreen: ComponentType | null = null
-function LazyBody() {
-  const [ready, setReady] = useState(!!BodyScreen)
-  const [failed, setFailed] = useState(false)
-  useEffect(() => { if (!BodyScreen) import('./screens/Body').then((m) => { BodyScreen = m.default; setReady(true) }).catch(() => setFailed(true)) }, [])
-  if (ready && BodyScreen) return <BodyScreen />
-  return <Page tab><Head title="Body" />{failed ? <Empty icon="body" title="Could not load the figure" body="Connect to the internet once, then open this tab again." /> : <div class="card" style="height:52dvh" aria-label="Loading" />}</Page>
+/** Loads a screen on first use. The service worker has it ready offline. */
+function lazy(title: string, icon: string, load: () => Promise<{ default: ComponentType }>) {
+  let Ready: ComponentType | null = null
+  return function Lazy() {
+    const [, setReady] = useState(!!Ready)
+    const [failed, setFailed] = useState(false)
+    useEffect(() => { if (!Ready) load().then((m) => { Ready = m.default; setReady(true) }).catch(() => setFailed(true)) }, [])
+    if (Ready) return <Ready />
+    return <Page tab><Head title={title} />{failed ? <Empty icon={icon} title="Could not load this tab" body="Connect to the internet once, then open it again." /> : <div class="card" style="height:52dvh" aria-label="Loading" />}</Page>
+  }
 }
+const Body = lazy('Body', 'body', () => import('./screens/Body'))
+const Progress = lazy('Progress', 'progress', () => import('./screens/Progress'))
 
 function Screen() {
   const { name, id } = route.value
   switch (name) {
     case 'plan': return <Plan />
-    case 'body': return <LazyBody />
+    case 'body': return <Body />
     case 'calendar': return <Calendar />
+    case 'progress': return <Progress />
+    case 'week': return <WeekPage id={id} />
     case 'more': return <More />
     case 'routine': return <RoutinePage id={id} />
     case 'workout': return <Workout />

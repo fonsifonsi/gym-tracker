@@ -1,6 +1,6 @@
 import { signal } from '@preact/signals'
 
-export const TABS = ['today', 'plan', 'body', 'calendar', 'more'] as const
+export const TABS = ['today', 'plan', 'body', 'calendar', 'progress'] as const
 export type Tab = (typeof TABS)[number]
 export interface Route { path: string; name: string; id: string; motion: 'tab' | 'push' | 'back' | 'up' }
 

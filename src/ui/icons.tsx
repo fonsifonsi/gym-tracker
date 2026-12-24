@@ -5,6 +5,8 @@ const P: Record<string, JSX.Element> = {
   plan: <><path d="M10 6h10.5M10 12h10.5M10 18h10.5" /><path d="M3.5 6l1.2 1.2L7 4.8M3.5 12l1.2 1.2L7 10.8" /><circle cx="5" cy="18" r="1" fill="currentColor" stroke="none" /></>,
   calendar: <><rect x="3.5" y="5" width="17" height="15.5" rx="4" /><path d="M3.5 10h17M8 2.8V6M16 2.8V6" /></>,
   body: <><circle cx="12" cy="4.8" r="2.3" /><path d="M5.5 9.2c4 1.5 9 1.5 13 0M9.2 10.3l.3 4.2-1.3 6.2M14.8 10.3l-.3 4.2 1.3 6.2M9.5 14.7c1.6.5 3.4.5 5 0" /></>,
+  progress: <><path d="M4 4v13a3 3 0 0 0 3 3h13" /><path d="M8 14.5l3.6-4 3 2.6L20 7" /></>,
+  gear: <><path d="M10.21 5.54L10.48 3.13L13.52 3.13L13.79 5.54L15.30 6.17L17.20 4.65L19.35 6.80L17.83 8.70L18.46 10.21L20.87 10.48L20.87 13.52L18.46 13.79L17.83 15.30L19.35 17.20L17.20 19.35L15.30 17.83L13.79 18.46L13.52 20.87L10.48 20.87L10.21 18.46L8.70 17.83L6.80 19.35L4.65 17.20L6.17 15.30L5.54 13.79L3.13 13.52L3.13 10.48L5.54 10.21L6.17 8.70L4.65 6.80L6.80 4.65L8.70 6.17z" /><circle cx="12" cy="12" r="2.8" /></>,
   more: <><circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none" /><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none" /><circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none" /></>,
   plus: <path d="M12 5v14M5 12h14" />,
   minus: <path d="M5 12h14" />,

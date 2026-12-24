@@ -1,10 +1,9 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
-import { importText, NOW, watch } from './helpers'
+import { importText, NOW, tab, watch } from './helpers'
 import { seedFile } from './seed'
 
 test.beforeEach(async ({ page }) => { await page.route('**/*.gif', (r) => r.abort()) })
-const tab = (page: Page, name: string) => page.getByRole('navigation').getByRole('button', { name }).click()
 const settled = (page: Page) => expect(page.locator('.sheet')).toHaveCount(0)
 
 test('whole flow: routine, workout, reload, finish, calendar, sleep, export, clear, import', async ({ page }) => {
@@ -256,7 +255,7 @@ test('backup card after a week, rest timer ends, inputs do not zoom, targets are
   })
   expect(await check()).toEqual([])
   await page.getByRole('button', { name: 'Minimize workout' }).click()
-  for (const p of ['today', 'plan', 'body', 'calendar', 'more', 'library', 'sleep', 'history', 'session/s1', 'exercise/curl--barbell']) {
+  for (const p of ['today', 'plan', 'body', 'calendar', 'progress', 'week/2026-12-13', 'more', 'library', 'sleep', 'history', 'session/s1', 'exercise/curl--barbell', 'exercise/bench-press--barbell']) {
     await page.goto(`./#/${p}`); await page.clock.runFor(400)
     expect(await check(), p).toEqual([])
   }
@@ -291,10 +290,11 @@ test('iPhone details: emptied time goes back, rest rings on other tabs, message 
   await page.getByTestId('start').click()
   await page.getByRole('checkbox', { name: 'Set 1 done' }).first().click()
   await page.getByRole('button', { name: 'Minimize workout' }).click()
-  await tab(page, 'More')
+  await tab(page, 'Plan')
   await expect(page.locator('.mini')).toContainText('Rest 1:')
-  await page.getByRole('switch', { name: 'Weekly reminder' }).scrollIntoViewIfNeeded()
+  await tab(page, 'More')
   await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export all data' }).click()])
+  await tab(page, 'Plan')
   const toast = (await page.locator('.toast').boundingBox())!, mini = (await page.locator('.mini').boundingBox())!
   expect(toast.y + toast.height).toBeLessThan(mini.y)
   await page.clock.runFor(88_000)
@@ -303,5 +303,107 @@ test('iPhone details: emptied time goes back, rest rings on other tabs, message 
   expect(await page.evaluate(() => (window as any).beeps)).toBe(3)
   await page.clock.runFor(8000)
   await expect(page.locator('.mini')).not.toContainText('Rest')
+  expect(errors).toEqual([])
+})
+
+test('set marks: a drop set starts no rest, marks survive a reload, a backup and the next workout', async ({ page }) => {
+  const errors = watch(page)
+  await page.clock.install({ time: NOW })
+  await page.goto('./')
+  await page.getByTestId('start').click()
+  const mark = async (from: string, to: string) => {
+    await page.getByRole('button', { name: from }).first().click()
+    await page.locator('.sheet').getByRole('button', { name: to }).click()
+    await settled(page)
+  }
+  await mark('Set 2 options', 'To failure')
+  await mark('Set 3 options', 'Drop set')
+  await expect(page.locator('.set-no.marked').first()).toHaveText('F')
+  await expect(page.locator('.set-no.marked').nth(1)).toHaveText('D')
+  for (const n of [1, 2, 3]) await page.getByLabel(`Set ${n} weight in lb`).first().fill(n === 3 ? '70' : '100')
+  const rest = page.getByRole('timer', { name: 'Rest timer' })
+  await page.getByRole('checkbox', { name: 'Set 1 done' }).first().click()
+  await expect(rest).toBeVisible()
+  await page.getByRole('checkbox', { name: 'Set 2 done' }).first().click()
+  await expect(rest).toHaveCount(0) // the drop set follows right away
+  await page.getByRole('checkbox', { name: 'Set 3 done' }).first().click()
+  await expect(rest).toBeVisible()
+  await page.reload()
+  await expect(page.locator('.set-no.marked')).toHaveText(['F', 'D'])
+  await page.getByRole('button', { name: 'Finish workout' }).click()
+  await page.getByRole('button', { name: 'Finish anyway' }).click()
+  await expect(page.locator('.lines .row').first()).toContainText('failure')
+  await expect(page.locator('.lines .row').first()).toContainText('drop')
+  await page.getByRole('button', { name: 'Done', exact: true }).click()
+
+  await tab(page, 'More')
+  const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export all data' }).click()])
+  const text = readFileSync(await file.path(), 'utf8')
+  expect(JSON.parse(text).data.sessions[0].exercises[0].sets.map((s: any) => s.kind ?? '')).toEqual(['', 'fail', 'drop'])
+  await importText(page, text)
+  await tab(page, 'Plan')
+  await page.locator('.rcard', { hasText: 'Push' }).click()
+  await page.getByRole('button', { name: /^Start/ }).click()
+  await expect(page.locator('.set-no.marked')).toHaveText(['D'])
+  await page.getByRole('button', { name: 'Set 3, drop set, options' }).click()
+  await page.locator('.sheet').getByRole('button', { name: 'Normal set' }).click()
+  await expect(page.locator('.set-no.marked')).toHaveCount(0)
+  expect(errors).toEqual([])
+})
+
+test('progress: charts, heatmap, sleep, recap card shows once', async ({ page }) => {
+  const errors = watch(page)
+  await page.clock.install({ time: NOW })
+  await page.goto('./#/progress')
+  await expect(page.getByText('Nothing to show yet')).toBeVisible()
+  await importText(page, seedFile(NOW.getTime(), { days: 365 }))
+
+  await tab(page, 'Progress')
+  await expect(page.getByTestId('lifts').getByRole('button')).toHaveCount(6)
+  await expect(page.getByTestId('sleep-effect')).toContainText('not proof')
+  const heat = page.locator('.heat-grid')
+  await heat.scrollIntoViewIfNeeded()
+  const box = (await heat.boundingBox())!
+  await page.touchscreen.tap(box.x + box.width - 6, box.y + 10)
+  await expect(page.getByTestId('heatmap').locator('.fig-info')).toContainText('Chest')
+  await expect(page.getByTestId('heatmap').locator('.fig-info')).toContainText('this week')
+  await page.locator('.heat').press('ArrowLeft')
+  await expect(page.getByTestId('heatmap').locator('.fig-info')).toContainText('last week')
+
+  // Exercise page
+  await page.goto('./#/exercise/bench-press--barbell')
+  const card = page.getByTestId('strength'), chart = card.getByRole('slider')
+  await expect(card).toContainText('Estimated one-rep max')
+  await chart.scrollIntoViewIfNeeded()
+  const c = (await chart.boundingBox())!
+  const latest = await chart.getAttribute('aria-valuetext')
+  await page.touchscreen.tap(c.x + 10, c.y + 60)
+  await expect(chart).toHaveAttribute('aria-valuenow', '1')
+  expect(await chart.getAttribute('aria-valuetext')).not.toBe(latest)
+  const few = Number(await chart.getAttribute('aria-valuemax'))
+  await card.getByRole('button', { name: 'All' }).click()
+  expect(Number(await chart.getAttribute('aria-valuemax'))).toBeGreaterThan(few)
+  await expect(chart).toHaveAttribute('aria-valuetext', latest!)
+  await expect(page.getByTestId('rep-bests')).toContainText('lb')
+
+  // Recap
+  await tab(page, 'Today')
+  await page.getByTestId('recap-card').getByRole('button', { name: 'See recap' }).click()
+  await expect(page.getByText('Last week', { exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Dec 13 – 19' })).toBeVisible()
+  await page.getByRole('button', { name: 'Week before' }).click()
+  await expect(page.getByRole('heading', { name: 'Dec 6 – 12' })).toBeVisible()
+  await page.getByRole('button', { name: 'Week after' }).click()
+  await page.getByRole('button', { name: 'Week after' }).click()
+  await expect(page.getByText('This week so far')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Week after' })).toBeDisabled()
+  await tab(page, 'Today')
+  await expect(page.getByTestId('recap-card')).toHaveCount(0)
+  await page.reload()
+  await expect(page.getByTestId('start')).toBeVisible()
+  await expect(page.getByTestId('recap-card')).toHaveCount(0)
+  await page.clock.setFixedTime(new Date(2026, 11, 27, 9))
+  await page.reload()
+  await expect(page.getByTestId('recap-card')).toContainText('Dec 20 – 26')
   expect(errors).toEqual([])
 })

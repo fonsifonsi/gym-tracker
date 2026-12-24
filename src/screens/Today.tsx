@@ -2,12 +2,13 @@ import { useSignal } from '@preact/signals'
 import { useState } from 'preact/hooks'
 import { CONFIG } from '../config'
 import { backupDue } from '../logic/backup'
-import { fmtLong, fmtRelative, weekday, WEEKDAYS } from '../logic/dates'
+import { addDays, fmtLong, fmtRelative, fmtWeek, weekday, WEEKDAYS } from '../logic/dates'
+import { weekStart, weekSummary } from '../logic/progress'
 import { upNext } from '../logic/rotation'
 import { averageSleep, fmtDuration, nightMinutes, QUALITY } from '../logic/sleep'
 import { blank, countSets, draftFromRoutine, fmtSet, uid } from '../logic/workout'
 import { go } from '../router'
-import { deleteRoutines, draft, exerciseById, orderedRoutines, patchSettings, recentSessions, sessions, setDraft, settings, sleep, today } from '../store'
+import { deleteRoutines, draft, exerciseById, lifts, orderedRoutines, patchSettings, recentSessions, sessions, setDraft, settings, sleep, today } from '../store'
 import type { Draft, Routine, Session } from '../types'
 import { isIOS, isStandalone, unlockSound } from '../ui/device'
 import { Icon } from '../ui/icons'
@@ -50,7 +51,7 @@ export function Today() {
 
   return (
     <Page tab>
-      <Head title="Today" eyebrow={fmtLong(day)} />
+      <Head title="Today" eyebrow={fmtLong(day)} right={<button class="round press" aria-label="More" onClick={() => go('more')}><Icon n="gear" s={22} /></button>} />
       <div class="stack">
         {!night && s.sleepSkipped !== day && (
           <div class="card">
@@ -63,6 +64,7 @@ export function Today() {
           <button class="btn plain press" style="min-height:44px;margin-top:4px" onClick={() => setChoosing(true)}><Icon n="swap" s={18} />Choose another workout</button>
         )}
         <Notices />
+        <RecapCard />
         {(night || (avg && s.sleepSkipped === day)) && (
           <div class="tiles">
             <button class="tile press" onClick={() => setEditNight(true)}>
@@ -173,6 +175,26 @@ function SessionCard({ s }: { s: Session }) {
       <span style="min-width:0;width:100%"><span class="muted" style="font:var(--t-foot)">{fmtRelative(s.date, today.value)} · {plural(countSets(s.exercises).done, 'set')}</span><b class="clip2">{s.name}</b></span>
       <span class="muted clip" style="font:var(--t-foot);width:100%">{ex && best ? `${ex.name} ${fmtSet(best, ex)}` : ''}{s.exercises.length > 1 ? ` +${s.exercises.length - 1}` : ''}</span>
     </button>
+  )
+}
+
+/** From Sunday on: last week in one line, until it is opened or closed. */
+function RecapCard() {
+  const start = addDays(weekStart(today.value), -7)
+  if (settings.value.recapSeen === start) return null
+  const w = weekSummary(start, sessions.value, sleep.value, lifts.value)
+  if (!w.workouts) return null
+  const seen = () => patchSettings({ recapSeen: start })
+  return (
+    <div class="notice" data-testid="recap-card">
+      <div class="ic"><Icon n="progress" s={22} /></div>
+      <div class="grow"><h3>Your week, {fmtWeek(start)}</h3>
+        <p>{plural(w.workouts, 'workout')}, {plural(w.sets, 'set')}{w.bests.length ? `, ${plural(w.bests.length, 'new best')}` : ''}.</p>
+        <div class="acts">
+          <button class="btn small soft press" onClick={() => { seen(); go(`week/${start}`) }}>See recap</button>
+          <button class="btn small plain press" onClick={seen}>Dismiss</button>
+        </div></div>
+    </div>
   )
 }
 

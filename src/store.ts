@@ -6,6 +6,7 @@ import { defaultSettings, parseBackup, toBackup } from './logic/backup'
 import { toDay } from './logic/dates'
 import { LIBRARY } from './logic/exercises'
 import { inOrder, logSchedule, nextInRotation, pointerAfter, pointerAfterDelete } from './logic/rotation'
+import { allLifts } from './logic/progress'
 import { finishDraft, uid } from './logic/workout'
 import type { AppData, Draft, Exercise, Routine, RoutineItem, Session, Settings, SleepNight } from './types'
 
@@ -27,6 +28,9 @@ const byId = computed(() => new Map(allExercises.value.map((e) => [e.id, e])))
 const UNKNOWN: Exercise = { id: '', name: 'Unknown exercise', equipment: 'Unknown', bodyPart: 'Core', primary: [], secondary: [] }
 export const exerciseById = (id: string): Exercise => byId.value.get(id) ?? { ...UNKNOWN, id }
 export const findExercise = (id: string) => byId.value.get(id)
+
+/** Every exercise done so far, with one point per workout. */
+export const lifts = computed(() => allLifts(sessions.value, findExercise))
 
 export async function init() {
   try {

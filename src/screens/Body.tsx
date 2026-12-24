@@ -1,5 +1,5 @@
 import { signal } from '@preact/signals'
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
+import { useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { CONFIG } from '../config'
 import { fatigue, sleepFactor, weeklySets } from '../logic/body'
 import { type BodyMode, muscleColor, PALETTE } from '../logic/colors'
@@ -10,6 +10,7 @@ import { type Muscle, MUSCLES, ZONES, type ZoneLevels } from '../types'
 import { createFigure, onSide, type View } from '../ui/figure'
 import { Icon } from '../ui/icons'
 import { Head, Page, Segmented, Sheet } from '../ui/kit'
+import { useDark } from '../ui/theme'
 
 const mode = signal<BodyMode>('sets')
 const view = signal<View>('both')
@@ -27,16 +28,6 @@ function Figure({ levels, side, color, selected, onTap, label }: { levels: ZoneL
   return <svg ref={svg} class="fig" role="img" aria-label={label} viewBox="175 5 1150 1010" />
 }
 
-/** Follows the theme, also when the phone switches on its own. */
-function useDark() {
-  const [dark, set] = useState(document.documentElement.dataset.theme === 'dark')
-  useEffect(() => {
-    const o = new MutationObserver(() => set(document.documentElement.dataset.theme === 'dark'))
-    o.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
-    return () => o.disconnect()
-  }, [])
-  return dark
-}
 const tired = (f: number) => (f < 0.04 ? 'Fresh' : f < 0.35 ? 'A little tired' : f < 0.7 ? 'Tired' : 'Beat up')
 
 export default function Body() {

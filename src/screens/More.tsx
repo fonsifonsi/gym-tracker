@@ -7,7 +7,7 @@ import { go } from '../router'
 import { custom, patchSettings, sessions, settings, sleep, today } from '../store'
 import { beep, isStandalone, unlockSound } from '../ui/device'
 import { Icon } from '../ui/icons'
-import { Head, Page, Segmented, Sheet, Stepper, Switch } from '../ui/kit'
+import { Page, Segmented, Sheet, Stepper, Switch } from '../ui/kit'
 import { exportNow, importFile, wipe } from './backup'
 import { Browser, ExerciseForm } from './Picker'
 import type { ComponentChildren } from 'preact'
@@ -27,8 +27,8 @@ export function More() {
   const last = s.lastBackupAt ? fmtRelative(toDay(s.lastBackupAt), today.value) : 'Never'
   const i = CONFIG.restChoices.findIndex((x) => x >= s.restSeconds)
   return (
-    <Page tab>
-      <Head title="More" />
+    <Page title="More">
+      <h1 class="title" style="margin-bottom:20px">More</h1>
       <div class="list">
         <Link icon="dumbbell" text="Exercises" val={LIBRARY.length + custom.value.filter((e) => !e.archived).length} onClick={() => go('library')} />
         <Link icon="history" text="Workouts" val={sessions.value.length} onClick={() => go('history')} />

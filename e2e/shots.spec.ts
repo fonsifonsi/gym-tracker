@@ -1,5 +1,5 @@
 import { test, type Page } from '@playwright/test'
-import { importText, NOW } from './helpers'
+import { importText, NOW, tab } from './helpers'
 import { seedFile } from './seed'
 
 for (const theme of ['light', 'dark'] as const) {
@@ -22,7 +22,6 @@ for (const theme of ['light', 'dark'] as const) {
     })
   const seeded = async (page: Page) => { await importText(page, seedFile(NOW.getTime())); await page.clock.runFor(4000) }
   const scroll = (page: Page, y = 9999) => page.evaluate((v) => { const s = document.querySelector('.sheet-body') ?? document.querySelector('.page'); s!.scrollTop = v }, y)
-  const tab = (page: Page, name: string) => page.getByRole('navigation').getByRole('button', { name }).click()
 
   run('a-first', async (page, shot) => {
     await page.goto('./'); await shot('today')
@@ -100,6 +99,31 @@ for (const theme of ['light', 'dark'] as const) {
     await page.goto('./#/today'); await page.getByRole('button', { name: /Quality 1/ }).click(); await page.getByRole('button', { name: /^Save/ }).click(); await page.clock.runFor(5000)
     await tab(page, 'Body'); await page.getByRole('button', { name: 'Fatigue' }).click(); await page.getByRole('button', { name: 'Both' }).click(); await shot('fatigue')
     await page.getByRole('button', { name: 'Size' }).click(); await page.clock.runFor(400); await page.getByLabel('Thighs').fill('2'); await page.getByLabel('Upper arms').fill('9'); await shot('size')
+  })
+  run('j-progress', async (page, shot) => {
+    await page.goto('./#/progress'); await page.clock.runFor(400); await shot('empty')
+    const f = JSON.parse(seedFile(NOW.getTime())); f.data.sessions = f.data.sessions.slice(-1); f.data.sleep = []
+    await importText(page, JSON.stringify(f)); await page.clock.runFor(4000)
+    await tab(page, 'Progress'); await page.clock.runFor(400); await shot('one'); await scroll(page); await shot('one-end')
+    await page.goto(`./#/exercise/${f.data.sessions[0].exercises[0].exerciseId}`); await page.clock.runFor(400); await scroll(page, 420); await shot('one-exercise')
+    const year = JSON.parse(seedFile(NOW.getTime(), { days: 365 }))
+    year.data.sessions.filter((s: any) => s.name === 'Pull').forEach((s: any, i: number) => {
+      const add = (exerciseId: string, reps: number[]) => s.exercises.unshift({ id: `${s.id}${exerciseId}`, exerciseId, sets: reps.map((r, k) => ({ id: `${s.id}${exerciseId}${k}`, weight: null, reps: r, done: true })) })
+      add('pull-up--bodyweight', [5 + Math.floor(i / 12), 4 + (i % 3)]); add('plank--bodyweight', [30 + i, 30])
+    })
+    await importText(page, JSON.stringify(year)); await page.clock.runFor(4000)
+    await tab(page, 'Today'); await page.clock.runFor(400); await scroll(page, 200); await shot('recap-card')
+    await tab(page, 'Progress'); await page.clock.runFor(400); await shot('year'); await scroll(page, 560); await shot('year-mid')
+    await page.locator('.heat').press('ArrowUp'); await page.locator('.heat').press('ArrowDown'); await scroll(page); await shot('year-end')
+    await page.goto('./#/exercise/bench-press--barbell'); await page.clock.runFor(400); await scroll(page, 420); await shot('year-3m')
+    await page.getByRole('button', { name: 'All', exact: true }).click(); await shot('year-all'); await scroll(page, 900); await shot('year-reps')
+    await page.goto('./#/exercise/pull-up--bodyweight'); await page.clock.runFor(400); await scroll(page, 420); await shot('bodyweight')
+    await page.goto('./#/exercise/plank--bodyweight'); await page.clock.runFor(400); await scroll(page, 420); await shot('timed')
+    await page.goto('./#/week/2026-12-13'); await page.clock.runFor(400); await shot('week')
+    await page.goto('./#/today'); await page.clock.runFor(400); await page.getByTestId('start').click(); await page.clock.runFor(500)
+    await page.getByRole('button', { name: 'Set 1 options' }).first().click(); await page.clock.runFor(300); await shot('marks-menu')
+    await page.locator('.sheet').getByRole('button', { name: 'To failure' }).click(); await page.clock.runFor(400)
+    await page.getByRole('checkbox', { name: 'Set 1 done' }).first().click(); await shot('marks'); await scroll(page, 330); await shot('marks-drop')
   })
   run('g-more', async (page, shot) => {
     await seeded(page); await shot('more'); await scroll(page); await shot('more-end')

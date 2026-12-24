@@ -13,7 +13,9 @@
 ### Workout
 - Numbers are filled in from the last time you did that exercise, in any routine. The first time, only the target reps are filled in. The app never suggests a weight.
 - Tapping a weight shows -5, -2.5, +2.5 and +5 buttons.
-- Checking a set starts a 90 second rest. You can change the time or turn this off in More.
+- Checking a set starts a 90 second rest. You can change the time or turn this off in More (the gear on Today).
+- Tap a set's number to mark it as a drop set (D) or to failure (F). No rest starts before a drop set. Drop sets come back next time with their numbers, failure marks do not.
+- A drop set is only compared with a drop set, and counts as half a set for muscles and fatigue.
 - The beep only works while the app is open on screen. The screen stays on during a workout (can be turned off).
 - Finishing saves only checked sets.
 - An unfinished workout opens again by itself for 6 hours. After that it waits on Today, and if you finish it then, it ends at your last checked set.
@@ -41,6 +43,14 @@
 - Size is set by hand from 1 to 10. Everything starts at 6, your figure.
 - "Compare with start" is not built.
 
+### Progress
+- Strength is an estimate of the most you could lift once: weight × (1 + reps ÷ 30), from the best set of each workout. Sets above 15 reps are left out.
+- Bodyweight moves show most reps, or the heaviest added weight if most of your workouts with it had some. Timed moves show the longest time. Lifts you mostly do above 15 reps show the heaviest weight.
+- Charts show every workout, without smoothing. The change next to a lift is simply first against latest in the last 8 weeks.
+- A new best needs an earlier workout to beat. The first time with an exercise does not count.
+- Weeks run Sunday to Saturday. The recap card shows from Sunday until you open or dismiss it, and only if you trained that week.
+- Sleep and lifting compares each lift with your own last 3 times doing it. It needs 4 workouts after good nights and 4 after other nights. Differences under 1% are called "no clear difference".
+
 ## Known limits
 - Data in Safari and data in the installed app are separate. Install first, then log. Otherwise export in Safari and import in the app.
 - GIFs need internet. Offline you see a small dumbbell picture instead.
@@ -49,4 +59,4 @@
 - A simulator cannot show these, so they still need a real iPhone: hearing the beep (also with silent mode on) and the screen staying on.
 
 ## Not built
-Progress charts, automatic body levels, rest alerts on a locked phone, kilograms.
+Automatic body levels, stronger/weaker colors on the figure, supersets, warm-up sets, plate calculator, rest alerts on a locked phone, kilograms.

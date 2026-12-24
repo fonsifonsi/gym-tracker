@@ -17,6 +17,8 @@ test('works offline after the first load', async ({ page, context }) => {
   await page.getByRole('button', { name: 'Minimize workout' }).click()
   await page.getByRole('navigation').getByRole('button', { name: 'Body' }).click()
   await expect(page.locator('svg.fig path.fl').first()).toBeVisible()
+  await page.getByRole('navigation').getByRole('button', { name: 'Progress' }).click()
+  await expect(page.getByText('Nothing to show yet')).toBeVisible()
   const cached = await page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).map((r) => r.url)))).flat())
   expect(cached.length).toBeGreaterThan(5)
   expect(cached.filter((u) => u.endsWith('.gif'))).toEqual([])

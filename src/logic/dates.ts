@@ -39,11 +39,20 @@ const F = {
   short: fmt({ weekday: 'short', month: 'short', day: 'numeric' }),
   long: fmt({ weekday: 'long', month: 'long', day: 'numeric' }),
   month: fmt({ month: 'long', year: 'numeric' }),
+  day: fmt({ month: 'short', day: 'numeric' }),
+  monthYear: fmt({ month: 'short', year: 'numeric' }),
   withYear: fmt({ month: 'short', day: 'numeric', year: 'numeric' }),
 }
 export const fmtShort = (day: string) => F.short.format(dayToDate(day))
 export const fmtLong = (day: string) => F.long.format(dayToDate(day))
 export const fmtMonth = (y: number, m: number) => F.month.format(new Date(y, m, 1, 12))
+export const fmtDay = (day: string) => F.day.format(dayToDate(day))
+export const fmtMonthYear = (day: string) => F.monthYear.format(dayToDate(day))
+/** "Dec 13 – 19" or "Dec 27 – Jan 2" */
+export function fmtWeek(start: string): string {
+  const end = addDays(start, 6)
+  return `${fmtDay(start)} – ${start.slice(0, 7) === end.slice(0, 7) ? Number(end.slice(8)) : fmtDay(end)}`
+}
 export const fmtYear = (day: string) => F.withYear.format(dayToDate(day))
 export const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 
