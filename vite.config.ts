@@ -6,6 +6,6 @@ export default defineConfig({
   base: './',
   plugins: [preact(), offline()],
   define: { __VERSION__: JSON.stringify(process.env.npm_package_version ?? '0') },
-  build: { target: 'es2022', cssTarget: 'safari16', assetsInlineLimit: 0 },
+  build: { target: 'es2022', cssTarget: ['safari16', 'chrome111'], assetsInlineLimit: 0 },
   test: { include: ['tests/**/*.test.ts'] },
 } as any)

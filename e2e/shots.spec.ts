@@ -94,6 +94,13 @@ for (const theme of ['light', 'dark'] as const) {
     await page.goto('./#/history'); await page.clock.runFor(400); await shot('history')
     await page.goto('./#/sleep'); await page.clock.runFor(400); await shot('sleep-log')
   })
+  run('i-body', async (page, shot) => {
+    await seeded(page); await tab(page, 'Body'); await page.waitForTimeout(500); await shot('sets')
+    await page.getByRole('button', { name: 'Back', exact: true }).click(); await page.locator('.list .row', { hasText: 'Lats' }).click(); await page.waitForTimeout(600); await page.clock.runFor(600); await shot('picked')
+    await page.goto('./#/today'); await page.getByRole('button', { name: /Quality 1/ }).click(); await page.getByRole('button', { name: /^Save/ }).click(); await page.clock.runFor(5000)
+    await tab(page, 'Body'); await page.getByRole('button', { name: 'Fatigue' }).click(); await page.getByRole('button', { name: 'Both' }).click(); await shot('fatigue')
+    await page.getByRole('button', { name: 'Size' }).click(); await page.clock.runFor(400); await page.getByLabel('Thighs').fill('2'); await page.getByLabel('Upper arms').fill('9'); await shot('size')
+  })
   run('g-more', async (page, shot) => {
     await seeded(page); await shot('more'); await scroll(page); await shot('more-end')
     await page.getByRole('button', { name: 'Add to Home Screen' }).click(); await shot('install'); await page.keyboard.press('Escape'); await page.clock.runFor(400)

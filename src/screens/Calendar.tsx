@@ -61,7 +61,7 @@ export function Calendar() {
       </div>
       <div class="tiles" style="margin-top:12px">
         <div class="tile"><small>{current ? 'This month' : fmtMonth(view.y, view.m).split(' ')[0]}</small><b class="num">{workouts.length}</b><small>{workouts.length === 1 ? 'workout' : 'workouts'}</small></div>
-        <div class="tile"><small>Rest</small><b class="num">{rest ?? '–'}</b><small>{rest === null ? 'no workout yet' : rest === 1 ? 'day so far' : 'days so far'}</small></div>
+        <div class="tile"><small>Rest now</small><b class="num">{rest ?? '–'}</b><small>{rest === null ? 'none yet' : rest === 1 ? 'day so far' : 'days so far'}</small></div>
         <div class="tile"><small>Avg sleep</small><b class="num">{nights.length ? fmtDuration(nights.reduce((a, n) => a + nightMinutes(n), 0) / nights.length) : '–'}</b><small>{plural(nights.length, 'night')}</small></div>
       </div>
       {open && <DaySheet day={open} onClose={() => setOpen(null)} onSleep={() => setNight(open)} />}

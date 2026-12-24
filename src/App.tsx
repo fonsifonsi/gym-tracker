@@ -1,9 +1,10 @@
-import { useEffect } from 'preact/hooks'
+import { useEffect, useState } from 'preact/hooks'
+import type { ComponentType } from 'preact'
 import { goTab, isTab, route, type Tab } from './router'
 import { draft, settings, status, today } from './store'
 import { toDay } from './logic/dates'
 import { Icon, Mark } from './ui/icons'
-import { Overlays } from './ui/kit'
+import { Empty, Head, Overlays, Page } from './ui/kit'
 import { Calendar } from './screens/Calendar'
 import { Done, ExercisePage, History, SessionPage } from './screens/History'
 import { Library, More } from './screens/More'
@@ -13,13 +14,24 @@ import { SleepLog } from './screens/Sleep'
 import { Today } from './screens/Today'
 import { MiniBar, RestBar, Workout } from './screens/Workout'
 
-/** A Body and a Progress tab can be added here later. */
-const TAB_BAR: [Tab, string, string][] = [['today', 'Today', 'today'], ['plan', 'Plan', 'plan'], ['calendar', 'Calendar', 'calendar'], ['more', 'More', 'sliders']]
+/** A Progress tab can be added here later. */
+const TAB_BAR: [Tab, string, string][] = [['today', 'Today', 'today'], ['plan', 'Plan', 'plan'], ['body', 'Body', 'body'], ['calendar', 'Calendar', 'calendar'], ['more', 'More', 'sliders']]
+
+/** The figure data is large, so it loads on first use. The service worker has it ready offline. */
+let BodyScreen: ComponentType | null = null
+function LazyBody() {
+  const [ready, setReady] = useState(!!BodyScreen)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => { if (!BodyScreen) import('./screens/Body').then((m) => { BodyScreen = m.default; setReady(true) }).catch(() => setFailed(true)) }, [])
+  if (ready && BodyScreen) return <BodyScreen />
+  return <Page tab><Head title="Body" />{failed ? <Empty icon="body" title="Could not load the figure" body="Connect to the internet once, then open this tab again." /> : <div class="card" style="height:52dvh" aria-label="Loading" />}</Page>
+}
 
 function Screen() {
   const { name, id } = route.value
   switch (name) {
     case 'plan': return <Plan />
+    case 'body': return <LazyBody />
     case 'calendar': return <Calendar />
     case 'more': return <More />
     case 'routine': return <RoutinePage id={id} />

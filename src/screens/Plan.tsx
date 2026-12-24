@@ -46,7 +46,7 @@ export function Plan() {
             <div class="txt grow" style="padding-left:16px"><div class="clip" style="font:var(--t-lead)">{r.name}</div>
               <div class="muted clip" style="font:var(--t-sub);margin-top:2px">{r.sample ? 'Sample · ' : ''}{info(r)}</div></div>
             <div style="align-self:center;padding-right:16px;display:flex;align-items:center;gap:8px" class="muted">
-                            {mode === 'rotation' && r.id === next?.id ? <span class="tag accent">Up next</span> : mode === 'rotation' ? <span class="num" style="font:var(--t-sub-strong)">{i + 1}</span> : null}
+                            {mode === 'rotation' && r.id === next?.id ? <span class="tag accent">Next</span> : mode === 'rotation' ? <span class="num" style="font:var(--t-sub-strong)">{i + 1}</span> : null}
               <Icon n="right" s={16} />
             </div>
           </button>))}

@@ -32,8 +32,12 @@ export async function init() {
   try {
     await db.open()
     const d = await db.load()
-    if (d.settings) apply(d as AppData)
-    else await firstRun()
+    if (d.settings) {
+      apply(d as AppData)
+      // The instant copy wins if the app was closed before the last theme change was stored.
+      const theme = localStorage.getItem('gym-tracker.theme') as Settings['theme'] | null
+      if (theme && ['auto', 'light', 'dark'].includes(theme) && theme !== d.settings.theme) patchSettings({ theme })
+    } else await firstRun()
     status.value = 'ready'
   } catch (e) {
     console.error(e)

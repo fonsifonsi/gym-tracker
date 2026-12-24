@@ -1,0 +1,51 @@
+# Notes
+
+## Decisions I made while you were away
+
+### Rotation and days
+- After a workout, the next one is the routine that follows it in the list. If you pick a different routine, the rotation continues from the one you picked.
+- Repeating an old workout uses that workout's own numbers and also moves the rotation on.
+- "Fixed days" is a switch for the whole plan, not per routine.
+- Today is never red, because the day is not over. Days before your first workout are never red.
+- When you change the schedule, past days keep the color they had under the old schedule.
+- A workout belongs to the day it started.
+
+### Workout
+- Numbers are filled in from the last time you did that exercise, in any routine. The first time, only the target reps are filled in. The app never suggests a weight.
+- Tapping a weight shows -5, -2.5, +2.5 and +5 buttons.
+- Checking a set starts a 90 second rest. You can change the time or turn this off in More.
+- The beep only works while the app is open on screen. The screen stays on during a workout (can be turned off).
+- Finishing saves only checked sets.
+- An unfinished workout opens again by itself for 6 hours. After that it waits on Today, and if you finish it then, it ends at your last checked set.
+- Swapping an exercise keeps the sets you already checked.
+- Finished workouts can be edited and deleted.
+
+### Look
+- Green and red appear only in the calendar and on the Fatigue figure (your palette). So delete buttons are not red, and "up" arrows are blue.
+- The app is called "Gym Tracker", and "Gym" under the icon.
+
+### Exercises
+- 150 exercises. Side delts count as front delts, because your 17 muscles have no side delts.
+- For set counts, a main muscle gets a full set and a helping muscle gets half.
+- Some dataset names were wrong. I looked at frames of all 150 GIFs and picked others or renamed where needed. The bodyweight Plank GIF shows a plate on the back; I found no better one.
+
+### Sleep and backup
+- Quality is optional. Skipping a night leaves it blank, and it does not count in the average.
+- The 7-day average uses only logged nights.
+- Importing a backup replaces everything in the app, after asking.
+- Export opens the iPhone share sheet, where you can pick Save to Files.
+- Only pounds for now. The setting is shown but has one choice.
+
+### Body tab
+- It shows sets of the last 7 days against a weekly target, or fatigue from the last 3 days. Targets and fatigue strength are my starting guesses (`src/config.ts`).
+- Size is set by hand from 1 to 10. Everything starts at 6, your figure.
+- "Compare with start" is not built.
+
+## Known limits
+- Data in Safari and data in the installed app are separate. Install first, then log. Otherwise export in Safari and import in the app.
+- GIFs need internet. Offline you see a small dumbbell picture instead.
+- The GIFs come from exercisedb.dev. If they take them down, the app keeps working without pictures.
+- Not tested on a real iPhone: beep, share sheet, screen staying on, and the look of the status bar.
+
+## Not built
+Progress charts, automatic body levels, rest alerts on a locked phone, kilograms.

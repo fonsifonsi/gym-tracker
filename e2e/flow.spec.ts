@@ -83,6 +83,18 @@ test('whole flow: routine, workout, reload, finish, calendar, sleep, export, cle
   await expect(page.locator('.sheet')).toContainText('7h 40m of sleep')
   await page.keyboard.press('Escape'); await settled(page)
 
+  // Body: the bench press shows up as chest sets
+  await tab(page, 'Body')
+  await expect(page.locator('.list .row', { hasText: 'Chest' })).toContainText('2 of 12 sets')
+  await page.getByRole('button', { name: 'Front', exact: true }).click()
+  await page.locator('.list .row', { hasText: 'Lats' }).click()
+  await expect(page.locator('.fig-info')).toContainText('Lats')
+  await expect(page.locator('svg.fig')).toBeInViewport({ ratio: 0.9 })
+  await expect(page.locator('svg.fig .selp').filter({ visible: true }).first()).toBeAttached()
+  await page.getByRole('button', { name: 'Size' }).click()
+  await page.getByLabel('Thighs').fill('3')
+  await page.keyboard.press('Escape'); await settled(page)
+
   // Export, clear, import
   await tab(page, 'More')
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export all data' }).click()])
@@ -90,6 +102,7 @@ test('whole flow: routine, workout, reload, finish, calendar, sleep, export, cle
   const before = JSON.parse(text)
   expect(before.data.sessions).toHaveLength(1)
   expect(before.data.sessions[0].note).toBe('Good day')
+  expect(before.data.settings.zoneLevels.th).toBe(3)
   await page.getByRole('button', { name: 'Clear all data' }).click()
   await page.getByRole('button', { name: 'Continue' }).click()
   await page.getByRole('button', { name: 'Delete everything' }).click()
@@ -243,7 +256,7 @@ test('backup card after a week, rest timer ends, inputs do not zoom, targets are
   })
   expect(await check()).toEqual([])
   await page.getByRole('button', { name: 'Minimize workout' }).click()
-  for (const p of ['today', 'plan', 'calendar', 'more', 'library', 'sleep', 'history', 'session/s1', 'exercise/curl--barbell']) {
+  for (const p of ['today', 'plan', 'body', 'calendar', 'more', 'library', 'sleep', 'history', 'session/s1', 'exercise/curl--barbell']) {
     await page.goto(`./#/${p}`); await page.clock.runFor(400)
     expect(await check(), p).toEqual([])
   }
