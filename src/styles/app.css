@@ -62,6 +62,7 @@ input:focus-visible, textarea:focus-visible, [tabindex="-1"]:focus-visible { out
 .tabs-wrap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 10; padding: 0 var(--s4) max(14px, calc(var(--safe-b) - 6px)); pointer-events: none; display: grid; gap: 10px; }
 .tabs-wrap > * { pointer-events: auto; }
 .tabs { justify-self: center; width: 100%; max-width: 400px; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 5px; border-radius: var(--r-full); background: var(--glass); -webkit-backdrop-filter: blur(24px) saturate(1.7); backdrop-filter: blur(24px) saturate(1.7); border: 1px solid var(--glass-line); box-shadow: var(--shadow-2); }
+.kb .tabs-wrap { display: none; }
 .tab { min-height: 52px; border-radius: var(--r-full); display: grid; place-content: center; justify-items: center; gap: 3px; font: var(--t-cap); color: var(--ink-2); transition: background-color var(--mid), color var(--mid); }
 .tab[aria-current="page"] { background: var(--fill); color: var(--ink); }
 .mini { display: flex; align-items: center; gap: var(--s3); min-height: 58px; padding: 8px 10px 8px 18px; border-radius: var(--r-l); background: var(--primary); color: var(--on-primary); box-shadow: var(--shadow-2); animation: up var(--slow) var(--ease); }
@@ -175,7 +176,8 @@ button.row:active { background: var(--fill); }
 .ask h2 { font: var(--t-head); letter-spacing: -.015em; }
 .ask p { color: var(--ink-2); margin: var(--s2) 0 var(--s5); }
 .ask .btn + .btn { margin-top: var(--s2); }
-.toast { position: fixed; z-index: 70; left: 50%; bottom: calc(var(--safe-b) + 100px); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 40px); min-height: 48px; padding: 6px 8px 6px 20px; border-radius: 24px; background: var(--primary); color: var(--on-primary); box-shadow: var(--shadow-2); display: flex; align-items: center; gap: var(--s2); font: var(--t-sub-strong); animation: fade var(--mid); }
+.toast { position: fixed; z-index: 70; left: 50%; bottom: calc(var(--safe-b) + var(--kb, 0px) + 100px); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 40px); min-height: 48px; padding: 6px 8px 6px 20px; border-radius: 24px; background: var(--primary); color: var(--on-primary); box-shadow: var(--shadow-2); display: flex; align-items: center; gap: var(--s2); font: var(--t-sub-strong); animation: fade var(--mid); }
+body:has(.mini) .toast { bottom: calc(max(14px, var(--safe-b) - 6px) + var(--kb, 0px) + 146px); }
 .toast span { padding: 8px 12px 8px 0; }
 .toast button { min-height: 44px; padding: 0 14px; color: var(--on-primary); text-decoration: underline; text-underline-offset: 3px; }
 
@@ -313,3 +315,6 @@ input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 28p
 
 /** On dark, a sheet sits one step above the page with a hairline edge. */
 [data-theme="dark"] .sheet { --bg: #131316; --surface: #1f1f23; box-shadow: 0 -1px 0 rgba(255, 255, 255, .1); }
+
+/* The keyboard covers the home bar, so nothing has to stay clear of it. */
+:root.kb { --safe-b: 0px; }

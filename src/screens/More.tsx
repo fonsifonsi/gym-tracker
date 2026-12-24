@@ -63,7 +63,7 @@ export function More() {
       <p class="muted" style="font:var(--t-foot);text-align:center;margin-top:24px">{CONFIG.appName} {__VERSION__}</p>
 
       {install && <Sheet title="Add to Home Screen" onClose={() => setInstall(false)}>{(close) => <>
-        <ol class="steps"><li>Open this page in Safari on your iPhone.</li><li>Tap the Share button.</li><li>Choose Add to Home Screen, then Add.</li></ol>
+        <ol class="steps"><li>Open this page in Safari on your iPhone.</li><li><span>Tap Share. If you do not see it, open the menu next to the address first.</span></li><li><span>Choose Add to Home Screen, then Add. It may be under View More.</span></li></ol>
         <p class="muted" style="font:var(--t-sub);margin:0 0 20px">The Home Screen app starts with its own empty data. To bring over what you logged here, export first and import there.</p>
         <button class="btn primary press" onClick={() => close()}>Got it</button></>}</Sheet>}
     </Page>

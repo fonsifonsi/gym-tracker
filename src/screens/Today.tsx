@@ -184,7 +184,7 @@ function Notices() {
     <div class="notice">
       <div class="ic"><Icon n="share" s={22} /></div>
       <div class="grow"><h3>Install it before you log anything</h3>
-        <p>Tap Share in Safari, then Add to Home Screen. The Home Screen app keeps its own data, so workouts logged here in Safari do not move over.</p>
+        <p>In Safari, tap Share, then Add to Home Screen. If you do not see Share, open the menu next to the address. The Home Screen app keeps its own data, so workouts logged here do not move over.</p>
         <div class="acts"><button class="btn small press" onClick={() => patchSettings({ installHintDismissed: true })}>Got it</button></div></div>
     </div>
   )

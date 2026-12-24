@@ -2,7 +2,7 @@
 
 A personal gym tracker for iPhone. It installs from Safari, works offline, and keeps all data on the phone. No accounts, no server, no tracking.
 
-**Install:** open the site in Safari, tap Share, then Add to Home Screen.
+**Install:** open the site in Safari, tap Share (in newer versions it is in the menu next to the address), then Add to Home Screen (it may be under View More).
 
 ## Work on it
 

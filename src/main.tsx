@@ -6,6 +6,7 @@ import { onWriteError } from './db'
 import { go, route } from './router'
 import { draft, init, status } from './store'
 import { unlockSound } from './ui/device'
+import { fitKeyboard } from './ui/keyboard'
 import { toast } from './ui/kit'
 import './styles/tokens.css'
 import './styles/app.css'
@@ -25,12 +26,7 @@ init().then(() => {
 })
 addEventListener('pointerdown', unlockSound, { once: true })
 
-/** Room for the on-screen keyboard at the end of sheets. */
-const vv = window.visualViewport
-vv?.addEventListener('resize', () => {
-  const kb = Math.max(0, innerHeight - vv.height)
-  document.documentElement.style.setProperty('--kb', kb > 120 ? `${kb}px` : '0px')
-})
+fitKeyboard()
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   addEventListener('load', async () => {

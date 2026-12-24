@@ -12,7 +12,7 @@ import { Plan } from './screens/Plan'
 import { RoutinePage } from './screens/Routine'
 import { SleepLog } from './screens/Sleep'
 import { Today } from './screens/Today'
-import { MiniBar, RestBar, Workout } from './screens/Workout'
+import { MiniBar, RestBar, RestBell, Workout } from './screens/Workout'
 
 /** A Progress tab can be added here later. */
 const TAB_BAR: [Tab, string, string][] = [['today', 'Today', 'today'], ['plan', 'Plan', 'plan'], ['body', 'Body', 'body'], ['calendar', 'Calendar', 'calendar'], ['more', 'More', 'sliders']]
@@ -71,6 +71,7 @@ export function App() {
             <button key={k} class="tab" aria-current={name === k ? 'page' : undefined} onClick={() => goTab(k)}><Icon n={icon} s={23} />{text}</button>))}</nav>
         </div>
       )}
+      {draft.value?.rest && <RestBell />}
       {name === 'workout' && draft.value?.rest && <RestBar />}
       <Overlays />
     </>

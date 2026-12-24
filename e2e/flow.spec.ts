@@ -271,3 +271,37 @@ test('backup card after a week, rest timer ends, inputs do not zoom, targets are
   await expect(page.getByTestId('backup-card')).toHaveCount(0)
   expect(errors).toEqual([])
 })
+
+test('iPhone details: emptied time goes back, rest rings on other tabs, message clears the workout bar', async ({ page }) => {
+  const errors = watch(page)
+  await page.addInitScript(() => {
+    ;(window as any).beeps = 0
+    const start = OscillatorNode.prototype.start
+    OscillatorNode.prototype.start = function (...a) { (window as any).beeps++; return start.apply(this, a) }
+  })
+  await page.clock.install({ time: NOW })
+  await page.goto('./')
+  const bed = page.getByLabel('Went to bed')
+  await bed.fill('22:15')
+  await expect(page.getByRole('button', { name: 'Save 8h 45m' })).toBeVisible()
+  await bed.fill('')
+  await expect(bed).toHaveValue('23:00')
+  await expect(page.getByRole('button', { name: 'Save 8h' })).toBeEnabled()
+
+  await page.getByTestId('start').click()
+  await page.getByRole('checkbox', { name: 'Set 1 done' }).first().click()
+  await page.getByRole('button', { name: 'Minimize workout' }).click()
+  await tab(page, 'More')
+  await expect(page.locator('.mini')).toContainText('Rest 1:')
+  await page.getByRole('switch', { name: 'Weekly reminder' }).scrollIntoViewIfNeeded()
+  await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Export all data' }).click()])
+  const toast = (await page.locator('.toast').boundingBox())!, mini = (await page.locator('.mini').boundingBox())!
+  expect(toast.y + toast.height).toBeLessThan(mini.y)
+  await page.clock.runFor(88_000)
+  expect(await page.evaluate(() => (window as any).beeps)).toBe(0)
+  await page.clock.runFor(3000)
+  expect(await page.evaluate(() => (window as any).beeps)).toBe(3)
+  await page.clock.runFor(8000)
+  await expect(page.locator('.mini')).not.toContainText('Rest')
+  expect(errors).toEqual([])
+})

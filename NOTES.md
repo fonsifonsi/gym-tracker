@@ -45,7 +45,8 @@
 - Data in Safari and data in the installed app are separate. Install first, then log. Otherwise export in Safari and import in the app.
 - GIFs need internet. Offline you see a small dumbbell picture instead.
 - The GIFs come from exercisedb.dev. If they take them down, the app keeps working without pictures.
-- Not tested on a real iPhone: beep, share sheet, screen staying on, and the look of the status bar.
+- Checked in the iPhone Simulator (iPhone 18 Pro, iOS 27.3): install, icon, notch area, time picker, number keyboard, share sheet, Save to Files, import, and a workout coming back after the app is closed.
+- A simulator cannot show these, so they still need a real iPhone: hearing the beep (also with silent mode on) and the screen staying on.
 
 ## Not built
 Progress charts, automatic body levels, rest alerts on a locked phone, kilograms.

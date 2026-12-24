@@ -204,8 +204,8 @@ function Nudge({ s, field, timed, onChange }: { s: WorkSet; field: 'weight' | 'r
   )
 }
 
-/** On screen only: a web app cannot ring while the phone is locked. */
-export function RestBar() {
+/** Rings on every screen of the app. A web app cannot ring while the phone is locked. */
+export function RestBell() {
   useTick(200)
   const rest = draft.value?.rest
   const rang = useRef(0)
@@ -216,6 +216,12 @@ export function RestBar() {
     if (left > -1.5 && rang.current !== rest.endAt) { rang.current = rest.endAt; if (settings.value.restSound) beep() }
     if (left < -6) update((d) => ({ ...d, rest: null }))
   })
+  return null
+}
+export function RestBar() {
+  useTick(200)
+  const rest = draft.value?.rest
+  const left = rest ? (rest.endAt - Date.now()) / 1000 : 0
   if (!rest || left < -6) return null
   const nudge = (n: number) => update((d) => ({ ...d, rest: { endAt: Math.max(Date.now(), d.rest!.endAt) + n * 1000, total: Math.max(1, d.rest!.total + n) } }))
   const skip = () => update((d) => ({ ...d, rest: null }))
@@ -233,9 +239,11 @@ export function RestBar() {
 export function MiniBar() {
   const d = draft.value!
   const { done, total } = countSets(d.exercises)
+  useTick(1000)
+  const rest = d.rest ? (d.rest.endAt - Date.now()) / 1000 : 0
   return (
     <button class="mini press" onClick={() => { unlockSound(); go('workout') }}>
-      <span class="grow"><div class="clip" style="font:var(--t-strong)">{d.name}</div><small class="num">{d.editing ? 'Editing' : <Elapsed from={d.startedAt} />} · {done} of {total} sets</small></span>
+      <span class="grow"><div class="clip" style="font:var(--t-strong)">{d.name}</div><small class="num">{d.editing ? 'Editing' : rest > 0 ? `Rest ${fmtClock(Math.ceil(rest))}` : <Elapsed from={d.startedAt} />} · {done} of {total} sets</small></span>
       <span class="btn small" style="background:color-mix(in srgb, var(--on-primary) 14%, transparent)">{d.editing ? 'Continue' : 'Resume'}</span>
     </button>
   )

@@ -12,12 +12,17 @@ export function SleepForm({ date, onDone, skip }: { date: string; onDone: () => 
   const [bed, setBed] = useState(start.bed)
   const [wake, setWake] = useState(start.wake)
   const [quality, setQuality] = useState<number | null>(old?.quality ?? null)
+  /** The iPhone picker has a Reset button that empties the field. Go back to the time it started with. */
+  const pick = (set: (t: string) => void, was: string) => (e: { currentTarget: HTMLInputElement }) => {
+    if (!e.currentTarget.value) e.currentTarget.value = was
+    set(e.currentTarget.value)
+  }
   const min = isTime(bed) && isTime(wake) ? sleepMinutes(bed, wake) : 0
   return (
     <div class="stack">
       <div class="times">
-        <label class="time"><span class="label">Went to bed</span><input type="time" value={bed} onInput={(e) => setBed(e.currentTarget.value)} /></label>
-        <label class="time"><span class="label">Woke up</span><input type="time" value={wake} onInput={(e) => setWake(e.currentTarget.value)} /></label>
+        <label class="time"><span class="label">Went to bed</span><input type="time" value={bed} onInput={pick(setBed, start.bed)} /></label>
+        <label class="time"><span class="label">Woke up</span><input type="time" value={wake} onInput={pick(setWake, start.wake)} /></label>
       </div>
       <div class="quality" role="group" aria-label="Sleep quality">
         {QUALITY.map((q, i) => <button key={q} aria-pressed={quality === i + 1} aria-label={`Quality ${i + 1} of 5, ${q}`} onClick={() => setQuality(quality === i + 1 ? null : i + 1)}><b>{i + 1}</b>{q}</button>)}
