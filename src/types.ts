@@ -1,5 +1,5 @@
 export const MUSCLES = [
-  ['chest', 'Chest'], ['front_delts', 'Front delts'], ['rear_delts', 'Rear delts'], ['traps', 'Traps'],
+  ['chest', 'Chest'], ['front_delts', 'Front delts'], ['side_delts', 'Side delts'], ['rear_delts', 'Rear delts'], ['traps', 'Traps'],
   ['upper_back', 'Upper back'], ['lats', 'Lats'], ['lower_back', 'Lower back'],
   ['biceps', 'Biceps'], ['triceps', 'Triceps'], ['forearms', 'Forearms'],
   ['abs', 'Abs'], ['obliques', 'Obliques'],
@@ -72,7 +72,7 @@ export type ScheduleMode = 'rotation' | 'weekdays'
 export interface ScheduleEntry { from: string; mode: ScheduleMode; days: number[] }
 
 export const ZONES = [
-  ['sh', 'Shoulders', 'Front delts, rear delts, traps'], ['ch', 'Chest and back', 'Chest, upper back, lats'],
+  ['sh', 'Shoulders', 'Front, side and rear delts, traps'], ['ch', 'Chest and back', 'Chest, upper back, lats'],
   ['wa', 'Waist', 'Abs, obliques, lower back'], ['hip', 'Hips', 'Glutes'], ['ua', 'Upper arms', 'Biceps, triceps'],
   ['fa', 'Forearms', 'Forearms'], ['th', 'Thighs', 'Quads, hamstrings, adductors'], ['ca', 'Calves', 'Calves'],
 ] as const
@@ -100,6 +100,8 @@ export interface Settings {
   welcomed: boolean
   installHintDismissed: boolean
   zoneLevels: ZoneLevels
+  /** weekly set targets the user changed; the rest come from CONFIG.weeklyTargets */
+  targets?: Partial<Record<Muscle, number>>
   firstUsedAt: number
 }
 

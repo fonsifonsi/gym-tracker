@@ -16,6 +16,7 @@ export function defaultSettings(now: number): Settings {
     backupReminder: true, lastBackupAt: null, backupSnoozedAt: null, sleepSkipped: null, recapSeen: null,
     welcomed: false, installHintDismissed: false,
     zoneLevels: Object.fromEntries(ZONES.map(([k]) => [k, CONFIG.zoneDefault])) as Settings['zoneLevels'],
+    targets: {},
     firstUsedAt: now,
   }
 }
@@ -40,6 +41,10 @@ export function migrate(data: Loose, from: number, steps = MIGRATIONS, to = SCHE
 
 export class BackupError extends Error {}
 const bad = (what: string): never => { throw new BackupError(`This file is damaged (${what}). Nothing was changed.`) }
+
+/** Keeps only real muscles with a number the app can show. */
+const cleanTargets = (t: unknown): Settings['targets'] => Object.fromEntries(Object.entries(t && typeof t === 'object' ? t : {})
+  .filter(([k, n]) => muscleKeys.includes(k) && Number.isInteger(n) && n >= CONFIG.targetMin && n <= CONFIG.targetMax))
 
 /** Reads and checks a backup completely before anything on the phone is touched. */
 export function parseBackup(text: string, now: number): { data: AppData; exportedAt: string } {
@@ -93,7 +98,7 @@ function check(d: Loose, now: number): AppData {
   return {
     exercises: exercises as Exercise[], routines: routines as Routine[], sessions: sessions as Session[], sleep: sleep as SleepNight[],
     draft: (d.draft as Draft) ?? null,
-    settings: { ...base, ...d.settings, zoneLevels: { ...base.zoneLevels, ...d.settings.zoneLevels } },
+    settings: { ...base, ...d.settings, zoneLevels: { ...base.zoneLevels, ...d.settings.zoneLevels }, targets: cleanTargets(d.settings.targets) },
   }
 }
 

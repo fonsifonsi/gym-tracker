@@ -50,11 +50,14 @@ export const CONFIG = {
   secondaryMuscleShare: 0.5,
   /** A drop set counts as this much of a set, for muscle totals and fatigue. */
   dropSetShare: 0.5,
+  /** Starting weekly set targets. Each one can be changed in the app. */
   weeklyTargets: {
-    traps: 8, front_delts: 6, rear_delts: 8, chest: 12, upper_back: 12, lats: 12, lower_back: 6,
+    traps: 8, front_delts: 6, side_delts: 8, rear_delts: 8, chest: 12, upper_back: 12, lats: 12, lower_back: 6,
     biceps: 10, triceps: 10, forearms: 6, abs: 10, obliques: 6, glutes: 10, quads: 12,
     hamstrings: 10, adductors: 6, calves: 10,
   },
+  targetMin: 1,
+  targetMax: 40,
   fatigue: {
     /** Hours until a set no longer counts. It fades in a straight line. */
     fadeHours: 72,

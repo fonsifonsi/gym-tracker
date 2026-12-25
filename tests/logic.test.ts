@@ -215,6 +215,13 @@ describe('export and import', () => {
     settings: { ...defaultSettings(now), theme: 'dark', redGap: 4 }, draft: draftFromRoutine(ppl[0], [], now),
   }
   const text = () => JSON.stringify(toBackup(data, now))
+  it('keeps your own targets and drops broken ones', () => {
+    const f = JSON.parse(text())
+    f.data.settings.targets = { chest: 15, side_delts: 10, wings: 9, lats: 0, abs: 'x', quads: 2.5 }
+    expect(parseBackup(JSON.stringify(f), now).data.settings.targets).toEqual({ chest: 15, side_delts: 10 })
+    delete f.data.settings.targets
+    expect(parseBackup(JSON.stringify(f), now).data.settings.targets).toEqual({})
+  })
   it('round trip is identical', () => { expect(parseBackup(text(), now).data).toEqual(data) })
   it('fills in settings an older file does not have', () => {
     const f = JSON.parse(text()); delete f.data.settings.restSeconds
@@ -285,6 +292,11 @@ describe('body colors', () => {
     const w = weeklySets([work], get, now)
     expect(w.biceps).toBe(6); expect(w.forearms).toBe(3); expect(w.chest).toBe(0)
     expect(weeklySets([S('o', now - 9 * 86_400_000, [set(1, 1)])], get, now).biceps).toBe(0)
+  })
+  it('lateral raises train side delts, not front delts', () => {
+    const s = { ...work, exercises: work.exercises.map((e) => ({ ...e, exerciseId: 'lateral-raise--dumbbell' })) }
+    const w = weeklySets([s], get, now)
+    expect(w.side_delts).toBe(6); expect(w.front_delts).toBe(0); expect(w.traps).toBe(3)
   })
   it('fades over 3 days; bad sleep adds only to trained muscles and is capped', () => {
     const f = (nights: any[], at = now) => fatigue([work], get, nights, at, toDay(at))

@@ -5,7 +5,7 @@ import { addDays, fmtDay } from '../logic/dates'
 import { fmtValue, setsByWeek, sleepEffect, topLifts, weekStart } from '../logic/progress'
 import { fmtNum } from '../logic/workout'
 import { go } from '../router'
-import { exerciseById, findExercise, lifts, sessions, sleep, today } from '../store'
+import { exerciseById, findExercise, lifts, sessions, sleep, targets, today } from '../store'
 import { MUSCLES } from '../types'
 import { Heatmap, Spark } from '../ui/chart'
 import { Icon, Tri } from '../ui/icons'
@@ -61,7 +61,7 @@ function Muscles() {
   const [picked, setPicked] = useState<[number, number] | null>(null)
   const weeks = setsByWeek(sessions.value, findExercise, today.value)
   const week = (i: number) => (i === weeks.length - 1 ? 'this week' : i === weeks.length - 2 ? 'last week' : `week of ${fmtDay(weeks[i].start)}`)
-  const target = CONFIG.weeklyTargets
+  const target = targets.value
   const rows = MUSCLES.map(([m, name]) => ({
     key: m, name,
     colors: weeks.map((w) => (w.sets[m] ? muscleColor('sets', dark, w.sets[m], target[m], 0) : '')),

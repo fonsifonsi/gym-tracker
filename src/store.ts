@@ -8,7 +8,7 @@ import { LIBRARY } from './logic/exercises'
 import { inOrder, logSchedule, nextInRotation, pointerAfter, pointerAfterDelete } from './logic/rotation'
 import { allLifts } from './logic/progress'
 import { finishDraft, uid } from './logic/workout'
-import type { AppData, Draft, Exercise, Routine, RoutineItem, Session, Settings, SleepNight } from './types'
+import type { AppData, Draft, Exercise, Muscle, Routine, RoutineItem, Session, Settings, SleepNight } from './types'
 
 export const status = signal<'loading' | 'ready' | 'error'>('loading')
 export const custom = signal<Exercise[]>([])
@@ -28,6 +28,9 @@ const byId = computed(() => new Map(allExercises.value.map((e) => [e.id, e])))
 const UNKNOWN: Exercise = { id: '', name: 'Unknown exercise', equipment: 'Unknown', bodyPart: 'Core', primary: [], secondary: [] }
 export const exerciseById = (id: string): Exercise => byId.value.get(id) ?? { ...UNKNOWN, id }
 export const findExercise = (id: string) => byId.value.get(id)
+
+/** Weekly set target per muscle: your own number, or the starting one. */
+export const targets = computed<Record<Muscle, number>>(() => ({ ...CONFIG.weeklyTargets, ...settings.value.targets }))
 
 /** Every exercise done so far, with one point per workout. */
 export const lifts = computed(() => allLifts(sessions.value, findExercise))

@@ -79,7 +79,7 @@ for (const theme of ['light', 'dark'] as const) {
     await page.clock.runFor(400)
     await page.evaluate(async () => { for (let el; (el = document.querySelector<HTMLElement>('[role=checkbox][aria-checked=false]')); ) { el.click(); await new Promise((r) => requestAnimationFrame(r)) } })
     await page.clock.runFor(1_200_000); await shot('all-done')
-    await page.getByRole('button', { name: 'Finish', exact: true }).click(); await page.clock.runFor(500); await shot('done')
+    await page.getByRole('button', { name: 'Finish workout' }).click(); await page.clock.runFor(500); await shot('done')
     await page.getByRole('button', { name: 'Done', exact: true }).click(); await page.clock.runFor(400); await shot('today-after')
   })
   run('f-calendar', async (page, shot) => {
@@ -95,6 +95,8 @@ for (const theme of ['light', 'dark'] as const) {
   })
   run('i-body', async (page, shot) => {
     await seeded(page); await tab(page, 'Body'); await page.waitForTimeout(500); await shot('sets')
+    await page.getByRole('button', { name: 'Targets' }).click(); await page.clock.runFor(400); await page.getByRole('button', { name: 'Side delts target: more' }).click(); await shot('targets'); await page.keyboard.press('Escape'); await page.clock.runFor(400)
+    await page.locator('.list .row', { hasText: 'Side delts' }).click(); await page.clock.runFor(600); await shot('side-delts'); await page.locator('.list .row', { hasText: 'Side delts' }).click()
     await page.getByRole('button', { name: 'Back', exact: true }).click(); await page.locator('.list .row', { hasText: 'Lats' }).click(); await page.waitForTimeout(600); await page.clock.runFor(600); await shot('picked')
     await page.goto('./#/today'); await page.getByRole('button', { name: /Quality 1/ }).click(); await page.getByRole('button', { name: /^Save/ }).click(); await page.clock.runFor(5000)
     await tab(page, 'Body'); await page.getByRole('button', { name: 'Fatigue' }).click(); await page.getByRole('button', { name: 'Both' }).click(); await shot('fatigue')

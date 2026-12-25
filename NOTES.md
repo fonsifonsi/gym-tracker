@@ -17,7 +17,7 @@
 - Tap a set's number to mark it as a drop set (D) or to failure (F). No rest starts before a drop set. Drop sets come back next time with their numbers, failure marks do not.
 - A drop set is only compared with a drop set, and counts as half a set for muscles and fatigue.
 - The beep only works while the app is open on screen. The screen stays on during a workout (can be turned off).
-- Finishing saves only checked sets.
+- Finishing saves only checked sets. One Finish button, at the bottom of the workout (none in the top bar).
 - An unfinished workout opens again by itself for 6 hours. After that it waits on Today, and if you finish it then, it ends at your last checked set.
 - Swapping an exercise keeps the sets you already checked.
 - Finished workouts can be edited and deleted.
@@ -27,7 +27,7 @@
 - The app is called "Gym Tracker", and "Gym" under the icon.
 
 ### Exercises
-- 150 exercises. Side delts count as front delts, because your 17 muscles have no side delts.
+- 150 exercises. Side delts are their own muscle, the 18th, added in 1.1. On the figure they are the outer part of each shoulder, front and back. Lateral raises and upright rows train them fully, overhead presses count half. Old workouts are counted the new way too. Exercises you made yourself keep the muscles you picked.
 - For set counts, a main muscle gets a full set and a helping muscle gets half.
 - Some dataset names were wrong. I looked at frames of all 150 GIFs and picked others or renamed where needed. The bodyweight Plank GIF shows a plate on the back; I found no better one.
 
@@ -39,7 +39,7 @@
 - Only pounds for now. The setting is shown but has one choice.
 
 ### Body tab
-- It shows sets of the last 7 days against a weekly target, or fatigue from the last 3 days. Targets and fatigue strength are my starting guesses (`src/config.ts`).
+- It shows sets of the last 7 days against a weekly target, or fatigue from the last 3 days. Targets start as my guesses, and you can set your own with the Targets button (1 to 40 sets). Fatigue strength is my guess (`src/config.ts`).
 - In dark mode the figure colors are brighter than in your handoff, because the darkest ones were hard to see. Light mode uses your colors.
 - Size is set by hand from 1 to 10. Everything starts at 6, your figure.
 - "Compare with start" is not built.

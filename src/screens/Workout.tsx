@@ -101,7 +101,6 @@ export function Workout() {
     <Page footPad={!!d.rest} nav={<>
       <button class="round press" aria-label="Minimize workout" onClick={() => back('today')}><Icon n="down" s={22} w={2.4} /></button>
       <div class="nav-title always">{editing ? 'Editing' : <Elapsed from={d.startedAt} />}</div>
-      <div class="nav-right"><button class={`btn small press ${done === total && total > 0 ? 'primary' : ''}`} onClick={finish}>{editing ? 'Save' : 'Finish'}</button></div>
     </>}>
       <h1 class="title" style="margin-top:4px">{d.name}</h1>
       <div style="display:flex;align-items:center;gap:12px;margin:10px 0 20px">

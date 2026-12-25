@@ -48,23 +48,23 @@ Back Extension|Back|Bodyweight|zhMwOwE|lower_back|glutes,hamstrings|bw
 Deadlift|Back|Barbell|ila4NZS|glutes,lower_back,hamstrings|traps,forearms,quads|
 Deadlift|Back|Trap Bar|jQGwmxN|glutes,quads|hamstrings,lower_back,traps|
 Rack Pull|Back|Barbell|za9Ni4z|lower_back,glutes|traps,hamstrings,forearms|
-Shoulder Press|Shoulders|Barbell|kTbSH9h|front_delts|triceps|
-Shoulder Press|Shoulders|Dumbbell|znQUdHY|front_delts|triceps|
-Shoulder Press|Shoulders|Machine|CggQhII|front_delts|triceps|
-Shoulder Press|Shoulders|Smith Machine|xUwnBMT|front_delts|triceps|
-Overhead Press|Shoulders|Barbell|Kyd9Rz5|front_delts|triceps,traps|
-Overhead Press|Shoulders|Dumbbell|A6wtbuL|front_delts|triceps,traps|
-Arnold Press|Shoulders|Dumbbell|Xy4jlWA|front_delts|triceps|
-Lateral Raise|Shoulders|Dumbbell|DsgkuIt|front_delts|traps|
-Lateral Raise|Shoulders|Machine|dRTfGZT|front_delts|traps|
-Lateral Raise|Shoulders|Cable|wEulIzp|front_delts|traps|
+Shoulder Press|Shoulders|Barbell|kTbSH9h|front_delts|side_delts,triceps|
+Shoulder Press|Shoulders|Dumbbell|znQUdHY|front_delts|side_delts,triceps|
+Shoulder Press|Shoulders|Machine|CggQhII|front_delts|side_delts,triceps|
+Shoulder Press|Shoulders|Smith Machine|xUwnBMT|front_delts|side_delts,triceps|
+Overhead Press|Shoulders|Barbell|Kyd9Rz5|front_delts|side_delts,triceps,traps|
+Overhead Press|Shoulders|Dumbbell|A6wtbuL|front_delts|side_delts,triceps,traps|
+Arnold Press|Shoulders|Dumbbell|Xy4jlWA|front_delts|side_delts,triceps|
+Lateral Raise|Shoulders|Dumbbell|DsgkuIt|side_delts|traps|
+Lateral Raise|Shoulders|Machine|dRTfGZT|side_delts|traps|
+Lateral Raise|Shoulders|Cable|wEulIzp|side_delts|traps|
 Front Raise|Shoulders|Dumbbell|3eGE2JC|front_delts||
 Rear Delt Fly|Shoulders|Dumbbell|EAs3xL9|rear_delts|upper_back|
 Rear Delt Fly|Shoulders|Machine|myfUsKf|rear_delts|upper_back|
 Rear Delt Fly|Shoulders|Cable|P5p0j8B|rear_delts|upper_back|
 Face Pull|Shoulders|Cable|wqNPGCg|rear_delts|upper_back,traps|
-Upright Row|Shoulders|Barbell|UDlhcO8|front_delts,traps|biceps|
-Upright Row|Shoulders|Cable|cALKspW|front_delts,traps|biceps|
+Upright Row|Shoulders|Barbell|UDlhcO8|side_delts,traps|front_delts,biceps|
+Upright Row|Shoulders|Cable|cALKspW|side_delts,traps|front_delts,biceps|
 Curl|Arms|Barbell|25GPyDY|biceps|forearms|
 Curl|Arms|Dumbbell|NbVPDMW|biceps|forearms|
 Curl|Arms|EZ Bar|6TG6x2w|biceps|forearms|
