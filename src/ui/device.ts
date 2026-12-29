@@ -1,3 +1,5 @@
+import { isNative, tell } from '../native'
+
 /** Small wrappers around phone features. Every one of them may be missing. */
 let audio: AudioContext | null = null
 
@@ -33,6 +35,7 @@ let lock: { release(): Promise<void> } | null = null
 let wanted = false
 export async function keepAwake(on: boolean) {
   wanted = on
+  if (isNative) return void tell('awake', { on })
   try {
     if (on && !lock && document.visibilityState === 'visible') {
       const l = await (navigator as any).wakeLock?.request('screen')
@@ -45,11 +48,12 @@ export async function keepAwake(on: boolean) {
 }
 document.addEventListener('visibilitychange', () => { if (wanted) keepAwake(true) })
 
-export const isStandalone = () => matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone === true
+export const isStandalone = () => isNative || matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone === true
 export const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
 
 /** Share sheet on the phone ("Save to Files"), plain download elsewhere. Returns false when the user cancelled. */
 export async function saveFile(name: string, text: string): Promise<boolean> {
+  if (isNative) return !!(await tell('share', { name, text }))
   const file = new File([text], name, { type: 'application/json' })
   if (isIOS() && navigator.canShare?.({ files: [file] })) {
     try { await navigator.share({ files: [file] }); return true } catch (e) { if ((e as Error).name === 'AbortError') return false }

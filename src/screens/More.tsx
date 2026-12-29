@@ -5,6 +5,7 @@ import { LIBRARY } from '../logic/exercises'
 import { fmtClock } from '../logic/workout'
 import { go } from '../router'
 import { custom, patchSettings, sessions, settings, sleep, today } from '../store'
+import { isNative } from '../native'
 import { beep, isStandalone, unlockSound } from '../ui/device'
 import { Icon } from '../ui/icons'
 import { Page, Segmented, Sheet, Stepper, Switch } from '../ui/kit'
@@ -42,7 +43,7 @@ export function More() {
         <div class="row"><span class="grow">Red from rest day</span><Stepper label="Red from rest day" value={s.redGap} min={CONFIG.redDayGapMin} max={CONFIG.redDayGapMax} onChange={(redGap) => patchSettings({ redGap })} /></div>
       </Group>
 
-      <Group title="During a workout" note="The timer only rings while the app is open on screen. iPhones do not let web apps ring when locked.">
+      <Group title="During a workout" note={isNative ? 'With the app closed or the phone locked, you get a notification when rest is over.' : 'The timer only rings while the app is open on screen. iPhones do not let web apps ring when locked.'}>
         <Toggle text="Start rest after each set" on={s.restAuto} set={(restAuto) => patchSettings({ restAuto })} />
         <div class="row"><span class="grow">Rest time</span><Stepper label="Rest time" value={i < 0 ? CONFIG.restChoices.length - 1 : i} min={0} max={CONFIG.restChoices.length - 1} format={(n) => fmtClock(CONFIG.restChoices[n])} onChange={(n) => patchSettings({ restSeconds: CONFIG.restChoices[n] })} /></div>
         <Toggle text="Beep when rest is over" on={s.restSound} set={(restSound) => { patchSettings({ restSound }); if (restSound) { unlockSound(); beep() } }} />

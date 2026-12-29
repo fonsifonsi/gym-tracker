@@ -134,10 +134,10 @@ export function setDraft(d: Draft | null) {
   draft.value = d && { ...d, updatedAt: Date.now() }
   db.saveDraft(draft.value)
 }
-export async function finishWorkout(): Promise<Session | null> {
-  const d = draft.value
+/** Also saves one that was finished on the Lock Screen earlier. Doing that twice changes nothing. */
+export async function finishWorkout(d = draft.value, at = Date.now()): Promise<Session | null> {
   if (!d) return null
-  const s = finishDraft(d, Date.now())
+  const s = finishDraft(d, at)
   const next = d.editing ? settings.value : { ...settings.value, nextRoutineId: pointerAfter(routines.value, d.routineId, settings.value.nextRoutineId) }
   if (!(await db.finish(s, next))) return null
   sessions.value = [...sessions.value.filter((x) => x.id !== s.id), s]

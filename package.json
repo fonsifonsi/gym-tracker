@@ -1,7 +1,7 @@
 {
   "name": "gym-tracker",
   "private": true,
-  "version": "1.1.0",
+  "version": "2.0.0-test.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,7 +9,10 @@
     "preview": "vite preview --port 4173 --strictPort",
     "test": "vitest run",
     "e2e": "playwright test",
-    "check:gifs": "node scripts/check-gifs.mjs"
+    "check:gifs": "node scripts/check-gifs.mjs",
+    "ios:build": "sh ios/build.sh",
+    "ios:install": "sh ios/install.sh",
+    "ios:test": "mkdir -p ios/build && swiftc -o ios/build/coretest ios/Shared/Core.swift ios/Tests/main.swift && ios/build/coretest"
   },
   "dependencies": {
     "@preact/signals": "^2.12.0",

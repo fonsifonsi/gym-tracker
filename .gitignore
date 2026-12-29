@@ -5,3 +5,5 @@ playwright-report
 shots
 .DS_Store
 *.log
+ios/build
+xcuserdata
